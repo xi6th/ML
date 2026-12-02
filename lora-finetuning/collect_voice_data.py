@@ -25,13 +25,13 @@ from pathlib import Path
 
 from scipy.io import wavfile
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "llm-agents"))
 from local_llm import (  # noqa: E402
     Spinner, calibrate_silence_threshold, check_voice_prereqs,
     load_asr_pipeline, record_audio, transcribe,
 )
 
-sys.path.insert(0, str(Path(__file__).parent / "data"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "transformer-from-scratch" / "data"))
 from generate_corpus import make_sentence  # noqa: E402
 
 

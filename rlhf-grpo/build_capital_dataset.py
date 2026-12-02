@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "transformer-from-scratch"))
 from rag_sample import extract_capital_answer  # noqa: E402
 
 # Sovereign states, common English Wikipedia article-title form. Only used as
@@ -69,7 +69,7 @@ MANUAL_EXCLUDE = {
 
 
 def main():
-    db_path = str(Path(__file__).parent.parent / "data" / "wikipedia" / "wiki_index.db")
+    db_path = str(Path(__file__).resolve().parent.parent / "transformer-from-scratch" / "data" / "wikipedia" / "wiki_index.db")
     out_path = Path(__file__).parent / "capital_facts.json"
 
     verified = []

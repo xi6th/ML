@@ -29,7 +29,7 @@ def get_batch(token_ids: torch.Tensor, block_size: int, batch_size: int):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-name", default="distilgpt2")
-    parser.add_argument("--corpus", default="data/corpus.txt")
+    parser.add_argument("--corpus", default="../transformer-from-scratch/data/corpus.txt")
     parser.add_argument("--corpus-chars", type=int, default=1_000_000, help="Only tokenize the first N characters (keeps fine-tuning fast on CPU)")
     parser.add_argument("--out", default="checkpoints/hf_lora")
     parser.add_argument("--block-size", type=int, default=128)

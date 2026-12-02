@@ -19,7 +19,7 @@ import torch
 import torch.nn.functional as F
 
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "transformer-from-scratch"))
 from grpo_finetune import PROMPT_TEMPLATE, load_dataset, run_eval as check_accuracy  # noqa: E402
 from model import GPT, GPTConfig  # noqa: E402
 from tokenizer import load_tokenizer  # noqa: E402

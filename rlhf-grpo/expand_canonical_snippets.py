@@ -33,8 +33,8 @@ def target_titles():
 
 
 def main():
-    extracted_dir = Path(__file__).parent.parent / "data" / "wikipedia" / "extracted"
-    db_path = Path(__file__).parent.parent / "data" / "wikipedia" / "wiki_index.db"
+    extracted_dir = Path(__file__).resolve().parent.parent / "transformer-from-scratch" / "data" / "wikipedia" / "extracted"
+    db_path = Path(__file__).resolve().parent.parent / "transformer-from-scratch" / "data" / "wikipedia" / "wiki_index.db"
     wanted = target_titles()
 
     found = {}

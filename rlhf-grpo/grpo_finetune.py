@@ -23,7 +23,7 @@ import torch
 import torch.nn.functional as F
 
 import sys
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "transformer-from-scratch"))
 from model import GPT, GPTConfig  # noqa: E402
 from tokenizer import decode, load_tokenizer  # noqa: E402
 

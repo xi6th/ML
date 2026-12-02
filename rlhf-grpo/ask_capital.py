@@ -27,7 +27,7 @@ from pathlib import Path
 
 import torch
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "transformer-from-scratch"))
 from grpo_finetune import PROMPT_TEMPLATE  # noqa: E402
 from model import GPT, GPTConfig  # noqa: E402
 from rag_sample import extract_capital_answer  # noqa: E402
