@@ -1,0 +1,5 @@
+# Convenience entry point for local API installs. Docker installs these two
+# groups in separate layers so lightweight feature changes do not rebuild
+# the large PyTorch/model-runtime layer.
+-r requirements-api-core.txt
+-r requirements-api-features.txt

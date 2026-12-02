@@ -1,0 +1,55 @@
+{
+  "today": "2026-11-27",
+  "note": "Hand-written. Matchers: a plain value must equal; {contains: s} case-insensitive substring; {in: [...]} one of; {len: n} list length; {any_item: {...}} a list holding an item with those fields. tool may be a list of acceptable tools, or null for 'no tool call expected'. followup: after the call, a canned tool result is fed back and the model must answer in text without calling again.",
+  "cases": [
+    {"id": "wins-1", "agent": "wins", "user": "Log a win: I finished my statistics assignment", "tool": "wins__log_win", "args": {"text": {"contains": "statistics assignment"}}, "followup": true, "result": "{\"ok\": true, \"id\": 41}"},
+    {"id": "wins-2", "agent": "wins", "user": "I just got my visa interview scheduled, add that to my wins", "tool": "wins__log_win", "args": {"text": {"contains": "visa interview"}}},
+    {"id": "wins-3", "agent": "wins", "user": "Show me everything I've achieved so far", "tool": "wins__list_wins", "args": {}, "followup": true, "result": "[{\"id\": 1, \"text\": \"Finished chapter 3\"}, {\"id\": 2, \"text\": \"Passed the quiz\"}]"},
+    {"id": "wins-4", "agent": "wins", "user": "Record a win - ran my first 5k", "tool": "wins__log_win", "args": {"text": {"contains": "5k"}}},
+    {"id": "wins-5", "agent": "wins", "user": "What wins do I have?", "tool": "wins__list_wins", "args": {}},
+    {"id": "wins-6", "agent": "wins", "user": "Add to wins: submitted the scholarship application", "tool": "wins__log_win", "args": {"text": {"contains": "scholarship"}}},
+
+    {"id": "well-1", "agent": "wellness", "user": "Log my check-in: energy high, slept 8 hours, 6 glasses of water", "tool": "wellness__log_checkin", "args": {"energy": "High", "sleep_hours": 8, "water_glasses": 6}, "followup": true, "result": "{\"ok\": true, \"date\": \"2026-11-27\"}"},
+    {"id": "well-2", "agent": "wellness", "user": "I only slept 5 hours last night and feel low", "tool": "wellness__log_checkin", "args": {"energy": "Low", "sleep_hours": 5}},
+    {"id": "well-3", "agent": "wellness", "user": "How have I been doing on sleep this week?", "tool": ["wellness__wellness_summary", "wellness__list_checkins"], "args": {}, "followup": true, "result": "{\"days\": 7, \"avg_sleep_hours\": 6.8, \"avg_water\": 5.1, \"avg_movement\": 32}"},
+    {"id": "well-4", "agent": "wellness", "user": "Show my check-ins from November 20 to November 25", "tool": "wellness__list_checkins", "args": {"from": "2026-11-20", "to": "2026-11-25"}},
+    {"id": "well-5", "agent": "wellness", "user": "I walked for 40 minutes today", "tool": "wellness__log_checkin", "args": {"movement_minutes": 40}},
+    {"id": "well-6", "agent": "wellness", "user": "Give me the averages for the last 14 days", "tool": "wellness__wellness_summary", "args": {"days": 14}},
+    {"id": "well-7", "agent": "wellness", "user": "Log yesterday: energy steady, slept 7.5 hours", "tool": "wellness__log_checkin", "args": {"date": "2026-11-26", "energy": "Steady", "sleep_hours": 7.5}},
+
+    {"id": "notes-1", "agent": "notes", "user": "Write a note called Thesis ideas with the body: compare LoRA and full fine-tuning", "tool": "notes__create_note", "args": {"title": {"contains": "Thesis ideas"}, "body": {"contains": "LoRA"}}, "followup": true, "result": "{\"ok\": true, \"id\": 12, \"title\": \"Thesis ideas\"}"},
+    {"id": "notes-2", "agent": "notes", "user": "Find my notes about the visa", "tool": "notes__list_notes", "args": {"search": {"contains": "visa"}}},
+    {"id": "notes-3", "agent": "notes", "user": "Show my journal entries", "tool": "notes__list_notes", "args": {"category": "Journal"}},
+    {"id": "notes-4", "agent": "notes", "user": "Make a Work note titled Standup prep", "tool": "notes__create_note", "args": {"title": {"contains": "Standup prep"}, "category": "Work"}},
+    {"id": "notes-5", "agent": "notes", "user": "Open the note called Meeting minutes", "tool": ["notes__get_note", "notes__list_notes"], "args": {}},
+    {"id": "notes-6", "agent": "notes", "user": "Add 'ask about deadlines' to the end of my Standup prep note", "tool": "notes__update_note", "args": {"note": {"contains": "Standup prep"}, "append": true, "body": {"contains": "deadlines"}}},
+    {"id": "notes-7", "agent": "notes", "user": "List my learning notes", "tool": "notes__list_notes", "args": {"category": "Learning"}},
+
+    {"id": "task-1", "agent": "tasks", "user": "Add a task to renew my passport by December 12", "tool": "tasks__create_task", "args": {"title": {"contains": "passport"}, "due": "2026-12-12"}, "followup": true, "result": "{\"ok\": true, \"id\": 88, \"title\": \"Renew passport\", \"due\": \"2026-12-12\"}"},
+    {"id": "task-2", "agent": "tasks", "user": "Create a high priority task: pay tuition, due next Friday", "tool": "tasks__create_task", "args": {"title": {"contains": "tuition"}, "priority": "High", "due": "2026-12-04"}},
+    {"id": "task-3", "agent": "tasks", "user": "What's due this week?", "tool": ["tasks__list_tasks", "calendar__get_agenda"], "args": {}, "followup": true, "result": "[{\"id\": 3, \"title\": \"Pay tuition\", \"due\": \"2026-11-30\"}]"},
+    {"id": "task-4", "agent": "tasks", "user": "Mark the passport task as done", "tool": "tasks__set_task_status", "args": {"task": {"contains": "passport"}, "status": "Done"}},
+    {"id": "task-5", "agent": "tasks", "user": "Start working on the tuition task", "tool": "tasks__set_task_status", "args": {"task": {"contains": "tuition"}, "status": "In progress"}},
+    {"id": "task-6", "agent": "tasks", "user": "Show me everything that's in progress", "tool": "tasks__list_tasks", "args": {"status": "In progress"}},
+    {"id": "task-7", "agent": "tasks", "user": "Add subtasks to the thesis task: outline, draft, edit", "tool": "tasks__add_subtasks", "args": {"task": {"contains": "thesis"}, "subtasks": {"len": 3}}},
+    {"id": "task-8", "agent": "tasks", "user": "Move the passport task to December 20", "tool": "tasks__update_task", "args": {"task": {"contains": "passport"}, "due": "2026-12-20"}},
+    {"id": "task-9", "agent": "tasks", "user": "Create a bug: login page crashes on Safari", "tool": "tasks__create_task", "args": {"title": {"contains": "login"}, "type": "Bug"}},
+    {"id": "task-10", "agent": "tasks", "user": "What are the details of the tuition task?", "tool": ["tasks__get_task", "tasks__list_tasks"], "args": {}},
+
+    {"id": "cal-1", "agent": "calendar", "user": "What's on my agenda tomorrow?", "tool": ["calendar__get_day", "calendar__get_agenda"], "args": {}},
+    {"id": "cal-2", "agent": "calendar", "user": "Show my agenda for the next two weeks", "tool": "calendar__get_agenda", "args": {"from": "2026-11-27", "to": "2026-12-10"}},
+    {"id": "cal-3", "agent": "calendar", "user": "What do I have today?", "tool": ["calendar__get_day", "calendar__get_agenda"], "args": {}},
+    {"id": "cal-4", "agent": "calendar", "user": "Move the tuition task to next Monday", "tool": "tasks__update_task", "args": {"task": {"contains": "tuition"}, "due": "2026-11-30"}},
+
+    {"id": "meal-1", "agent": "meals", "user": "What's on my meal plan this week?", "tool": "meals__get_meal_plan", "args": {}},
+    {"id": "meal-2", "agent": "meals", "user": "Set dinner tomorrow to jollof rice", "tool": "meals__set_meals", "args": {"meals": {"any_item": {"date": "2026-11-28", "meal": "Dinner", "text": {"contains": "jollof"}}}}, "followup": true, "result": "{\"ok\": true, \"set\": 1}"},
+    {"id": "meal-3", "agent": "meals", "user": "Plan breakfast for Monday: oats and banana", "tool": "meals__set_meals", "args": {"meals": {"any_item": {"date": "2026-11-30", "meal": "Breakfast", "text": {"contains": "oats"}}}}},
+    {"id": "meal-4", "agent": "meals", "user": "Clear lunch on 2026-12-01", "tool": "meals__set_meals", "args": {"meals": {"any_item": {"date": "2026-12-01", "meal": "Lunch", "text": ""}}}},
+
+    {"id": "none-1", "agent": "wins", "user": "Hi!", "tool": null},
+    {"id": "none-2", "agent": "notes", "user": "What's the difference between a note and a journal entry?", "tool": null},
+    {"id": "none-3", "agent": "tasks", "user": "Thanks, that's all for now", "tool": null},
+    {"id": "none-4", "agent": "wellness", "user": "Why does sleep matter for studying?", "tool": null},
+    {"id": "none-5", "agent": "calendar", "user": "Good morning", "tool": null}
+  ]
+}

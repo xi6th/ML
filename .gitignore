@@ -1,0 +1,21 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+checkpoints/
+
+# --- GitHub publication: local state, personal data, large files ---
+.env
+.env.*
+.venv-old/
+.pytest_cache/
+.claude/
+.mcp.json
+data/wikipedia/
+data/voice_samples/
+data/voice_samples.jsonl
+data/voice_reference/
+checkpoints/
+*.tar.gz
+*.zip
+*.part

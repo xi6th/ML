@@ -1,0 +1,29 @@
+device: cpu
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+loaded 901 Claude-generated Q&A examples from data/claude_qa.jsonl
+split into 811 train / 90 held-out validation examples
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:12,  4.64it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 617.20it/s]Loading weights:  73%|███████▎  | 247/338 [00:00<00:00, 653.55it/s]Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 683.93it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 603.38it/s]
+trainable params: 18,464,768 || all params: 1,562,179,072 || trainable%: 1.1820
+micro-batch 2 x 4 grad-accum steps = effective batch 8
+step    25 | train_loss 1.2805 | val_loss 1.1395 | 727.3s
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step    50 | train_loss 1.0940 | val_loss 1.1061 | 1770.2s
+step    75 | train_loss 1.0086 | val_loss 1.1027 | 2633.7s
+step   100 | train_loss 0.9631 | val_loss 1.1197 | 3469.0s
+step   125 | train_loss 0.8511 | val_loss 1.1189 | 4266.3s
+step   150 | train_loss 0.7741 | val_loss 1.1564 | 7880.3s
+step   175 | train_loss 0.7105 | val_loss 1.1869 | 8899.1s
+step   200 | train_loss 0.6035 | val_loss 1.1840 | 9786.0s
+step   225 | train_loss 0.5588 | val_loss 1.3023 | 10642.3s
+step   250 | train_loss 0.4962 | val_loss 1.2824 | 11509.9s
+step   275 | train_loss 0.4554 | val_loss 1.2935 | 12341.2s
+step   300 | train_loss 0.3438 | val_loss 1.3548 | 13170.9s
+step   325 | train_loss 0.3056 | val_loss 1.3825 | 14057.4s
+step   350 | train_loss 0.2957 | val_loss 1.4275 | 15150.7s
+step   375 | train_loss 0.2687 | val_loss 1.5704 | 16059.4s
+step   400 | train_loss 0.2216 | val_loss 1.5948 | 16962.2s
+step   425 | train_loss 0.2240 | val_loss 1.5255 | 17859.8s
+step   450 | train_loss 0.1523 | val_loss 1.6584 | 18742.7s
+step   475 | train_loss 0.1640 | val_loss 1.6368 | 19919.7s
+step   500 | train_loss 0.1267 | val_loss 1.7779 | 21057.2s
+done. latest LoRA adapter saved to checkpoints/distill_lora, best-by-val-loss (1.1027) saved to checkpoints/distill_lora_best

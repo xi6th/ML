@@ -1,0 +1,6 @@
+# Stable model runtime and web server dependencies.
+torch
+transformers
+peft
+fastapi
+uvicorn

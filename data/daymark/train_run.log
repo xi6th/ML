@@ -1,0 +1,5 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+train 316 examples (708,575 tokens), val 16 (of the file's)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:50,  6.65it/s]Loading weights:  22%|██▏       | 75/338 [00:00<00:00, 362.28it/s]Loading weights:  35%|███▌      | 119/338 [00:00<00:00, 392.11it/s]Loading weights:  48%|████▊     | 163/338 [00:00<00:00, 378.27it/s]Loading weights:  61%|██████    | 207/338 [00:00<00:00, 390.50it/s]Loading weights:  77%|███████▋  | 261/338 [00:00<00:00, 436.70it/s]Loading weights:  93%|█████████▎| 315/338 [00:00<00:00, 455.03it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 417.45it/s]
+trainable parameters: 18,464,768
+step    1/40 | train_loss 0.9366 | lr 3.33e-05 | 21.9 tok/s | 0.22h | eta 511 min

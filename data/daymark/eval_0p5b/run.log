@@ -1,0 +1,16 @@
+loading Qwen/Qwen2.5-0.5B-Instruct + adapters ['distilled'] ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<00:37,  7.68it/s]Loading weights:  43%|████▎     | 125/290 [00:00<00:00, 650.96it/s]Loading weights:  68%|██████▊   | 198/290 [00:00<00:00, 559.86it/s]Loading weights:  90%|████████▉ | 260/290 [00:00<00:00, 473.36it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 495.44it/s]
+[base] ok  wins-1    20.6s  Log a win: I finished my statistics assignment
+[base] ok  wins-2    12.0s  I just got my visa interview scheduled, add that to 
+[base] FAIL wins-3    10.7s  Show me everything I've achieved so far
+[base] ok  wins-4    10.7s  Record a win - ran my first 5k
+[base] ok  wins-5     9.5s  What wins do I have?
+[base] ok  wins-6    11.1s  Add to wins: submitted the scholarship application
+[base] ok  well-1    33.4s  Log my check-in: energy high, slept 8 hours, 6 glass
+[base] ok  well-2    20.0s  I only slept 5 hours last night and feel low
+[base] FAIL well-3    20.2s  How have I been doing on sleep this week?
+[base] ok  well-4    15.6s  Show my check-ins from November 20 to November 25
+[base] FAIL well-5    11.8s  I walked for 40 minutes today
+[base] ok  well-6     7.0s  Give me the averages for the last 14 days
+[base] ok  well-7    12.6s  Log yesterday: energy steady, slept 7.5 hours

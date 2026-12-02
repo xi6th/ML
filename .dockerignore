@@ -1,0 +1,25 @@
+.venv
+__pycache__
+*.pyc
+.git
+.env
+
+# Everything under checkpoints/ EXCEPT distill_lora_best, which the
+# Dockerfile explicitly COPYs in -- the other checkpoints (wiki_model_B.pt
+# at 477MB, the RL agents, whisper adapters, etc.) aren't used by api.py.
+checkpoints/*
+!checkpoints/distill_lora_best
+
+# data/wikipedia alone is ~50GB (raw dump + extracted text + the 6.6GB
+# index) -- none of it belongs in the image; wiki_index.db is mounted as a
+# volume at runtime instead (see docker-compose.yml).
+data/
+
+rl/
+rlhf/
+*.log
+*.csv
+*.png
+
+# The agents' saved memory is local state, not part of the image.
+agent/state/

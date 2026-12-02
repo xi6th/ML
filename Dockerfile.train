@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1.7
+
+# The tool-calling fine-tune of Qwen2.5 and its evaluation, reproducibly (see docker-compose.train.yml).
+# The image holds only the code and its dependencies. Everything that must outlive a container is mounted:
+#   ./data         the training data (data/daymark) and the Q&A set
+#   ./checkpoints  the adapters the run writes, and its resume state
+#   the Hugging Face cache, which holds the base weights (~3 GB), so nothing is downloaded or lost on a rebuild.
+# CPU-only, like the API image: there is no CUDA on this machine.
+FROM python:3.13-slim
+
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 \
+    HF_HOME=/root/.cache/huggingface \
+    DAYMARK_DATA_DIR=/app/data/daymark
+
+# The same pip cache id as the API image, so the large torch wheel is shared between the two builds.
+COPY requirements-train.txt .
+RUN --mount=type=cache,id=machinelearning-pip,target=/root/.cache/pip \
+    ARCH="$(uname -m)" \
+    && if [ "$ARCH" = "x86_64" ]; then \
+         pip install --index-url https://download.pytorch.org/whl/cpu torch; \
+       else \
+         pip install torch; \
+       fi \
+    && pip install -r requirements-train.txt
+
+# Code last, so an edit rebuilds only this layer.
+COPY tool_calling.py build_tool_data.py eval_tools.py finetune_tools.py ./
+
+# `docker compose run train` resumes an interrupted run, or starts a new one when there is nothing to resume.
+ENTRYPOINT ["python"]
+CMD ["finetune_tools.py", "--resume"]

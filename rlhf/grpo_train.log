@@ -1,0 +1,102 @@
+train: 76 countries, held-out: 19 countries
+--- before fine-tuning ---
+[train] accuracy: 0/76 (0%)
+[held-out] accuracy: 0/19 (0%)
+step    1 | avg reward -0.98 | running -0.98
+step   10 | avg reward -0.82 | running -0.93
+--- eval at step 15 ---
+[train] accuracy: 15/76 (20%)
+[held-out] accuracy: 8/19 (42%)
+  new best held-out accuracy (42%) — checkpointed
+step   20 | avg reward -0.79 | running -0.84
+step   30 | avg reward -0.53 | running -0.64
+--- eval at step 30 ---
+[train] accuracy: 24/76 (32%)
+[held-out] accuracy: 4/19 (21%)
+step   40 | avg reward -0.83 | running -0.72
+--- eval at step 45 ---
+[train] accuracy: 26/76 (34%)
+[held-out] accuracy: 5/19 (26%)
+step   50 | avg reward -0.77 | running -0.64
+step   60 | avg reward -0.40 | running -0.61
+--- eval at step 60 ---
+[train] accuracy: 23/76 (30%)
+[held-out] accuracy: 6/19 (32%)
+step   70 | avg reward -0.42 | running -0.61
+--- eval at step 75 ---
+[train] accuracy: 28/76 (37%)
+[held-out] accuracy: 7/19 (37%)
+step   80 | avg reward -0.55 | running -0.58
+step   90 | avg reward -0.71 | running -0.60
+--- eval at step 90 ---
+[train] accuracy: 28/76 (37%)
+[held-out] accuracy: 5/19 (26%)
+step  100 | avg reward -0.21 | running -0.44
+--- eval at step 105 ---
+[train] accuracy: 27/76 (36%)
+[held-out] accuracy: 8/19 (42%)
+step  110 | avg reward -0.63 | running -0.45
+step  120 | avg reward -0.68 | running -0.41
+--- eval at step 120 ---
+[train] accuracy: 27/76 (36%)
+[held-out] accuracy: 5/19 (26%)
+step  130 | avg reward -0.91 | running -0.49
+--- eval at step 135 ---
+[train] accuracy: 30/76 (39%)
+[held-out] accuracy: 4/19 (21%)
+step  140 | avg reward -0.72 | running -0.43
+step  150 | avg reward -0.51 | running -0.40
+--- eval at step 150 ---
+[train] accuracy: 29/76 (38%)
+[held-out] accuracy: 7/19 (37%)
+step  160 | avg reward -0.40 | running -0.32
+--- eval at step 165 ---
+[train] accuracy: 32/76 (42%)
+[held-out] accuracy: 5/19 (26%)
+step  170 | avg reward -0.37 | running -0.33
+step  180 | avg reward -0.48 | running -0.37
+--- eval at step 180 ---
+[train] accuracy: 32/76 (42%)
+[held-out] accuracy: 7/19 (37%)
+step  190 | avg reward -1.00 | running -0.37
+--- eval at step 195 ---
+[train] accuracy: 33/76 (43%)
+[held-out] accuracy: 6/19 (32%)
+step  200 | avg reward -1.00 | running -0.46
+step  210 | avg reward -0.89 | running -0.34
+--- eval at step 210 ---
+[train] accuracy: 33/76 (43%)
+[held-out] accuracy: 4/19 (21%)
+step  220 | avg reward -0.31 | running -0.36
+--- eval at step 225 ---
+[train] accuracy: 32/76 (42%)
+[held-out] accuracy: 8/19 (42%)
+step  230 | avg reward -0.81 | running -0.31
+step  240 | avg reward -0.67 | running -0.43
+--- eval at step 240 ---
+[train] accuracy: 33/76 (43%)
+[held-out] accuracy: 7/19 (37%)
+step  250 | avg reward -0.09 | running -0.25
+--- eval at step 255 ---
+[train] accuracy: 33/76 (43%)
+[held-out] accuracy: 5/19 (26%)
+step  260 | avg reward -0.16 | running -0.24
+step  270 | avg reward -0.70 | running -0.41
+--- eval at step 270 ---
+[train] accuracy: 30/76 (39%)
+[held-out] accuracy: 7/19 (37%)
+step  280 | avg reward -0.70 | running -0.37
+--- eval at step 285 ---
+[train] accuracy: 32/76 (42%)
+[held-out] accuracy: 5/19 (26%)
+step  290 | avg reward -0.28 | running -0.37
+step  300 | avg reward -0.16 | running -0.43
+--- eval at step 300 ---
+[train] accuracy: 31/76 (41%)
+[held-out] accuracy: 7/19 (37%)
+--- after fine-tuning (final step, for reference) ---
+[train] accuracy: 31/76 (41%)
+[held-out] accuracy: 5/19 (26%)
+
+saving BEST checkpoint by held-out accuracy: step 15 (42%), not the final step (early stopping — see grpo_train.log for why)
+saved -> checkpoints/wiki_model_B_grpo.pt

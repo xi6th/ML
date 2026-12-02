@@ -1,0 +1,30 @@
+jax devices: [CpuDevice(id=0)]
+corpus: 7,283,402 chars, vocab size: 49
+model parameters: 816,000
+iter     0 | train loss 4.2727 | val loss 4.2667 | lr 3.00e-05 | 18.3s
+iter   100 | train loss 2.4213 | val loss 2.4222 | lr 3.00e-04 | 134.7s
+iter   200 | train loss 2.1936 | val loss 2.1975 | lr 2.99e-04 | 248.4s
+iter   300 | train loss 1.9816 | val loss 1.9776 | lr 2.95e-04 | 355.6s
+iter   400 | train loss 1.5971 | val loss 1.5932 | lr 2.90e-04 | 463.8s
+iter   500 | train loss 1.2625 | val loss 1.2599 | lr 2.82e-04 | 567.6s
+iter   600 | train loss 0.9842 | val loss 0.9773 | lr 2.72e-04 | 664.2s
+iter   700 | train loss 0.8015 | val loss 0.7808 | lr 2.60e-04 | 760.1s
+iter   800 | train loss 0.6580 | val loss 0.6252 | lr 2.47e-04 | 856.7s
+iter   900 | train loss 0.5280 | val loss 0.5362 | lr 2.33e-04 | 956.1s
+iter  1000 | train loss 0.4613 | val loss 0.4634 | lr 2.17e-04 | 1057.1s
+iter  1100 | train loss 0.4162 | val loss 0.4166 | lr 2.00e-04 | 1153.8s
+iter  1200 | train loss 0.3751 | val loss 0.3643 | lr 1.83e-04 | 1255.7s
+iter  1300 | train loss 0.3375 | val loss 0.3449 | lr 1.65e-04 | 1345.7s
+iter  1400 | train loss 0.3188 | val loss 0.3173 | lr 1.47e-04 | 1437.9s
+iter  1500 | train loss 0.2993 | val loss 0.3121 | lr 1.30e-04 | 1531.8s
+iter  1600 | train loss 0.2817 | val loss 0.2762 | lr 1.13e-04 | 1623.0s
+iter  1700 | train loss 0.2686 | val loss 0.2808 | lr 9.75e-05 | 1714.2s
+iter  1800 | train loss 0.2657 | val loss 0.2624 | lr 8.28e-05 | 1804.0s
+iter  1900 | train loss 0.2612 | val loss 0.2540 | lr 6.95e-05 | 1897.9s
+iter  2000 | train loss 0.2561 | val loss 0.2537 | lr 5.79e-05 | 2034.1s
+iter  2100 | train loss 0.2388 | val loss 0.2473 | lr 4.81e-05 | 2173.9s
+iter  2200 | train loss 0.2431 | val loss 0.2385 | lr 4.03e-05 | 2309.9s
+iter  2300 | train loss 0.2403 | val loss 0.2361 | lr 3.46e-05 | 2447.2s
+iter  2400 | train loss 0.2339 | val loss 0.2373 | lr 3.12e-05 | 2583.9s
+iter  2499 | train loss 0.2362 | val loss 0.2304 | lr 3.00e-05 | 2721.0s
+done. checkpoint saved to checkpoints/model_jax.msgpack

@@ -1,0 +1,1467 @@
+{
+ "tasks": [
+  {
+   "name": "list_tasks",
+   "description": "List work items, soonest due first. Filter by status, type (Story, Task, Bug), project, epic/goal (id or title), story, due range or text. Subtasks are hidden unless include_subtasks is true.",
+   "inputSchema": {
+    "properties": {
+     "status": {
+      "enum": [
+       "To do",
+       "In progress",
+       "Waiting",
+       "Done"
+      ],
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "Story",
+       "Task",
+       "Bug"
+      ],
+      "type": "string"
+     },
+     "story": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Story id or exact title"
+     },
+     "project": {
+      "type": "string"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Epic (goal) id or title"
+     },
+     "due_before": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "due_after": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "search": {
+      "type": "string"
+     },
+     "include_subtasks": {
+      "type": "boolean"
+     },
+     "limit": {
+      "maximum": 200,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "get_task",
+   "description": "One work item in full, with its subtasks (and, for a story, the tasks under it).",
+   "inputSchema": {
+    "properties": {
+     "task": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The task: its id (preferred) or exact title"
+     }
+    },
+    "required": [
+     "task"
+    ],
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "create_task",
+   "description": "Create a work item (type Story, Task or Bug; default Task), optionally with subtasks, attached to an existing epic/goal (id or title), under an existing story, and in a project (a new project name creates the project). A task under a story takes the story's epic and project. Due date defaults to today.",
+   "inputSchema": {
+    "properties": {
+     "title": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 1500,
+      "type": "string"
+     },
+     "project": {
+      "maxLength": 40,
+      "type": "string"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Existing epic (goal): id or exact title"
+     },
+     "type": {
+      "enum": [
+       "Story",
+       "Task",
+       "Bug"
+      ],
+      "type": "string"
+     },
+     "story": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Existing story to put this under: id or exact title"
+     },
+     "as_a": {
+      "description": "Story only: the type of user (\"As a …\")",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "i_want": {
+      "description": "Story only: what they want (\"I want …\")",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "so_that": {
+      "description": "Story only: the benefit (\"so that …\")",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "acceptance_criteria": {
+      "description": "Story only: how you will know it is done",
+      "items": {
+       "maxLength": 140,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 12,
+      "type": "array"
+     },
+     "due": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "start_date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "priority": {
+      "enum": [
+       "Low",
+       "Medium",
+       "High",
+       "Urgent"
+      ],
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "To do",
+       "In progress",
+       "Waiting"
+      ],
+      "type": "string"
+     },
+     "tags": {
+      "items": {
+       "maxLength": 24,
+       "type": "string"
+      },
+      "maxItems": 8,
+      "type": "array"
+     },
+     "subtasks": {
+      "items": {
+       "properties": {
+        "title": {
+         "maxLength": 160,
+         "minLength": 1,
+         "type": "string"
+        },
+        "due": {
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "type": "string"
+        },
+        "description": {
+         "maxLength": 1500,
+         "type": "string"
+        }
+       },
+       "required": [
+        "title"
+       ],
+       "type": "object"
+      },
+      "maxItems": 20,
+      "type": "array"
+     }
+    },
+    "required": [
+     "title"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "update_task",
+   "description": "Change fields of a work item (title, description, type, story, project, due, start_date, priority, note, tags). To change status use set_task_status. Give story as an empty string to take it out of its story.",
+   "inputSchema": {
+    "properties": {
+     "task": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The task: its id (preferred) or exact title"
+     },
+     "title": {
+      "maxLength": 160,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 1500,
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "Story",
+       "Task",
+       "Bug"
+      ],
+      "type": "string"
+     },
+     "story": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ]
+     },
+     "as_a": {
+      "description": "Story only: the type of user (\"As a …\")",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "i_want": {
+      "description": "Story only: what they want (\"I want …\")",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "so_that": {
+      "description": "Story only: the benefit (\"so that …\")",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "acceptance_criteria": {
+      "description": "Story only: how you will know it is done",
+      "items": {
+       "maxLength": 140,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 12,
+      "type": "array"
+     },
+     "project": {
+      "maxLength": 40,
+      "type": "string"
+     },
+     "due": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "start_date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "priority": {
+      "enum": [
+       "Low",
+       "Medium",
+       "High",
+       "Urgent"
+      ],
+      "type": "string"
+     },
+     "note": {
+      "maxLength": 1500,
+      "type": "string"
+     },
+     "tags": {
+      "items": {
+       "maxLength": 24,
+       "type": "string"
+      },
+      "maxItems": 8,
+      "type": "array"
+     }
+    },
+    "required": [
+     "task"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "set_task_status",
+   "description": "Set a task's status (To do, In progress, Waiting, Done). Done logs a win and may complete the parent; re-opening removes the win.",
+   "inputSchema": {
+    "properties": {
+     "task": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The task: its id (preferred) or exact title"
+     },
+     "status": {
+      "enum": [
+       "To do",
+       "In progress",
+       "Waiting",
+       "Done"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "task",
+     "status"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "add_subtasks",
+   "description": "Add subtasks to an existing task. A finished parent is re-opened.",
+   "inputSchema": {
+    "properties": {
+     "task": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The task: its id (preferred) or exact title"
+     },
+     "subtasks": {
+      "items": {
+       "properties": {
+        "title": {
+         "maxLength": 160,
+         "minLength": 1,
+         "type": "string"
+        },
+        "due": {
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "type": "string"
+        },
+        "description": {
+         "maxLength": 1500,
+         "type": "string"
+        }
+       },
+       "required": [
+        "title"
+       ],
+       "type": "object"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "task",
+     "subtasks"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "projects": [
+  {
+   "name": "list_projects",
+   "description": "All projects with key, measured progress, epic count, task counts (open, done, overdue) and next due date. Archived projects are left out unless include_archived is true.",
+   "inputSchema": {
+    "properties": {
+     "include_archived": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "create_project",
+   "description": "Create a project. It gets the next colour from the palette.",
+   "inputSchema": {
+    "properties": {
+     "name": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "rename_project",
+   "description": "Rename a project and move all its tasks to the new name.",
+   "inputSchema": {
+    "properties": {
+     "project": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+     },
+     "new_name": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "project",
+     "new_name"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "archive_project",
+   "description": "Archive a project (hide it from pickers; its tasks and epics stay), or bring it back with archived=false.",
+   "inputSchema": {
+    "properties": {
+     "project": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+     },
+     "archived": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "project"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "recolor_project",
+   "description": "Change a project's colour to one from the palette (pick by number 1-8).",
+   "inputSchema": {
+    "properties": {
+     "project": {
+      "maxLength": 40,
+      "minLength": 1,
+      "type": "string"
+     },
+     "color": {
+      "maximum": 8,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "project",
+     "color"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "goals": [
+  {
+   "name": "list_goals",
+   "description": "All epics (goals) with project, measured completion, story and task counts and overdue counts. Filter by project.",
+   "inputSchema": {
+    "properties": {
+     "project": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "get_goal",
+   "description": "One epic (goal) in full: details, measured completion, its stories and tasks.",
+   "inputSchema": {
+    "properties": {
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The epic (goal): its id (preferred) or exact title"
+     }
+    },
+    "required": [
+     "goal"
+    ],
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "create_goal",
+   "description": "Create an epic (goal) in a project. A new project name creates the project.",
+   "inputSchema": {
+    "properties": {
+     "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+     },
+     "project": {
+      "maxLength": 40,
+      "type": "string"
+     },
+     "outcome": {
+      "maxLength": 140,
+      "type": "string"
+     },
+     "area": {
+      "maxLength": 80,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 800,
+      "type": "string"
+     }
+    },
+    "required": [
+     "title"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "update_goal",
+   "description": "Change an epic's title, project, outcome, area or description.",
+   "inputSchema": {
+    "properties": {
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The epic (goal): its id (preferred) or exact title"
+     },
+     "title": {
+      "maxLength": 120,
+      "type": "string"
+     },
+     "project": {
+      "maxLength": 40,
+      "type": "string"
+     },
+     "outcome": {
+      "maxLength": 140,
+      "type": "string"
+     },
+     "area": {
+      "maxLength": 80,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 800,
+      "type": "string"
+     }
+    },
+    "required": [
+     "goal"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "link_tasks",
+   "description": "Attach existing work items (ids or exact titles) to an epic (goal). Their subtasks follow, and so do the tasks under a story.",
+   "inputSchema": {
+    "properties": {
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The epic (goal): its id (preferred) or exact title"
+     },
+     "tasks": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "description": "A task: id or exact title"
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "goal",
+     "tasks"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "meals": [
+  {
+   "name": "get_meal_plan",
+   "description": "The meal plan for a date range (defaults to the 7 days from today). Empty slots are null.",
+   "inputSchema": {
+    "properties": {
+     "from": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "to": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "set_meals",
+   "description": "Set (or clear, with empty text) one or more meal slots. Up to 84 at once.",
+   "inputSchema": {
+    "properties": {
+     "meals": {
+      "items": {
+       "properties": {
+        "date": {
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+         "type": "string"
+        },
+        "meal": {
+         "enum": [
+          "Breakfast",
+          "Lunch",
+          "Dinner"
+         ],
+         "type": "string"
+        },
+        "text": {
+         "maxLength": 120,
+         "type": "string"
+        }
+       },
+       "required": [
+        "date",
+        "meal",
+        "text"
+       ],
+       "type": "object"
+      },
+      "maxItems": 84,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "meals"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "notes": [
+  {
+   "name": "list_notes",
+   "description": "List notes, newest first. Filter by category, goal (id or title) or text in the title/body.",
+   "inputSchema": {
+    "properties": {
+     "category": {
+      "enum": [
+       "Planning",
+       "Learning",
+       "Wellbeing",
+       "Work",
+       "Personal",
+       "Journal",
+       "Inbox"
+      ],
+      "type": "string"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Goal id or title"
+     },
+     "search": {
+      "type": "string"
+     },
+     "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "get_note",
+   "description": "One note in full.",
+   "inputSchema": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The note: its id (preferred) or exact title"
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "create_note",
+   "description": "Create a note.",
+   "inputSchema": {
+    "properties": {
+     "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+     },
+     "body": {
+      "maxLength": 20000,
+      "type": "string"
+     },
+     "category": {
+      "enum": [
+       "Planning",
+       "Learning",
+       "Wellbeing",
+       "Work",
+       "Personal",
+       "Journal",
+       "Inbox"
+      ],
+      "type": "string"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Goal id or title"
+     },
+     "task": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Task id or title"
+     }
+    },
+    "required": [
+     "title"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "update_note",
+   "description": "Change a note's title, body (replaced, or appended with append=true), category or goal link.",
+   "inputSchema": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The note: its id (preferred) or exact title"
+     },
+     "title": {
+      "maxLength": 120,
+      "type": "string"
+     },
+     "body": {
+      "maxLength": 20000,
+      "type": "string"
+     },
+     "append": {
+      "type": "boolean"
+     },
+     "category": {
+      "enum": [
+       "Planning",
+       "Learning",
+       "Wellbeing",
+       "Work",
+       "Personal",
+       "Journal",
+       "Inbox"
+      ],
+      "type": "string"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Goal id or title"
+     }
+    },
+    "required": [
+     "note"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "ideas": [
+  {
+   "name": "list_ideas",
+   "description": "List ideas, newest first. Filter by stage, type or text.",
+   "inputSchema": {
+    "properties": {
+     "stage": {
+      "enum": [
+       "Spark",
+       "Exploring",
+       "Ready",
+       "Shipped",
+       "Parked"
+      ],
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "IDEA",
+       "TASK",
+       "NOTE",
+       "REMINDER"
+      ],
+      "type": "string"
+     },
+     "search": {
+      "type": "string"
+     },
+     "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "get_idea",
+   "description": "One idea in full (why it matters, questions, next step, notes).",
+   "inputSchema": {
+    "properties": {
+     "idea": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The idea: its id (preferred) or exact text"
+     }
+    },
+    "required": [
+     "idea"
+    ],
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "capture_idea",
+   "description": "Capture a new idea as a Spark.",
+   "inputSchema": {
+    "properties": {
+     "text": {
+      "maxLength": 400,
+      "minLength": 1,
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "IDEA",
+       "TASK",
+       "NOTE",
+       "REMINDER"
+      ],
+      "type": "string"
+     },
+     "themes": {
+      "items": {
+       "maxLength": 24,
+       "type": "string"
+      },
+      "maxItems": 8,
+      "type": "array"
+     },
+     "why": {
+      "maxLength": 800,
+      "type": "string"
+     },
+     "next": {
+      "maxLength": 300,
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "update_idea",
+   "description": "Develop an idea: change its text, stage, themes, why-it-matters, open questions, next step or notes.",
+   "inputSchema": {
+    "properties": {
+     "idea": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The idea: its id (preferred) or exact text"
+     },
+     "text": {
+      "maxLength": 400,
+      "type": "string"
+     },
+     "stage": {
+      "enum": [
+       "Spark",
+       "Exploring",
+       "Ready",
+       "Parked"
+      ],
+      "type": "string"
+     },
+     "themes": {
+      "items": {
+       "maxLength": 24,
+       "type": "string"
+      },
+      "maxItems": 8,
+      "type": "array"
+     },
+     "why": {
+      "maxLength": 800,
+      "type": "string"
+     },
+     "questions": {
+      "maxLength": 800,
+      "type": "string"
+     },
+     "next": {
+      "maxLength": 300,
+      "type": "string"
+     },
+     "notes": {
+      "maxLength": 1500,
+      "type": "string"
+     }
+    },
+    "required": [
+     "idea"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "ship_idea",
+   "description": "Turn an idea into a task, a note or a goal. The idea is marked Shipped and linked to what it became.",
+   "inputSchema": {
+    "properties": {
+     "idea": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "The idea: its id (preferred) or exact text"
+     },
+     "to": {
+      "enum": [
+       "task",
+       "note",
+       "goal"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "idea",
+     "to"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "wins": [
+  {
+   "name": "list_wins",
+   "description": "All wins, newest first, each showing the goal or task it counts toward.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "log_win",
+   "description": "Log a win by hand, optionally for a goal (id or title).",
+   "inputSchema": {
+    "properties": {
+     "text": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     "goal": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Goal id or title"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "write": true
+  }
+ ],
+ "wellness": [
+  {
+   "name": "list_checkins",
+   "description": "Check-ins, newest first, optionally within a date range.",
+   "inputSchema": {
+    "properties": {
+     "from": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "to": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "log_checkin",
+   "description": "Log (or update) the check-in for a date (default today). Only the fields you give are changed.",
+   "inputSchema": {
+    "properties": {
+     "date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "energy": {
+      "enum": [
+       "Low",
+       "Okay",
+       "Steady",
+       "High"
+      ],
+      "type": "string"
+     },
+     "sleep_hours": {
+      "maximum": 24,
+      "minimum": 0,
+      "type": "number"
+     },
+     "water_glasses": {
+      "maximum": 40,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "movement_minutes": {
+      "maximum": 1440,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "note": {
+      "maxLength": 500,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "wellness_summary",
+   "description": "Averages over the last N days (default 7): energy, sleep, water vs goal, movement.",
+   "inputSchema": {
+    "properties": {
+     "days": {
+      "maximum": 90,
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  }
+ ],
+ "calendar": [
+  {
+   "name": "get_agenda",
+   "description": "Day-by-day agenda for a date range (defaults to the 7 days from today): tasks due (open first) and the day's meals.",
+   "inputSchema": {
+    "properties": {
+     "from": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "to": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "include_done": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "get_day",
+   "description": "One day in detail (default today).",
+   "inputSchema": {
+    "properties": {
+     "date": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     },
+     "include_done": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  }
+ ],
+ "insights": [
+  {
+   "name": "dashboard_summary",
+   "description": "The dashboard in numbers: open/done tasks, due today, overdue, in progress, goal completion, and today's check-in.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "overdue_tasks",
+   "description": "Open tasks past their due date, most overdue first.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "workload_by_project",
+   "description": "Open tasks per project, with overdue and due-this-week counts.",
+   "inputSchema": {
+    "properties": {},
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "weekly_review",
+   "description": "Data for a weekly review: tasks completed, goal progress, check-in averages, and what is due next week. Defaults to the current Monday–Sunday week.",
+   "inputSchema": {
+    "properties": {
+     "week_start": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  }
+ ],
+ "memory": [
+  {
+   "name": "list_memories",
+   "description": "What is remembered about the user. Defaults to active memories; open threads first.",
+   "inputSchema": {
+    "properties": {
+     "status": {
+      "enum": [
+       "active",
+       "resolved",
+       "archived",
+       "all"
+      ],
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "fact",
+       "preference",
+       "thread"
+      ],
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  },
+  {
+   "name": "remember",
+   "description": "Save something to remember in future conversations. kind: fact (about the user or their situation), preference (how they like things done) or thread (an ongoing matter: write its current state and the next step, so any agent can pick it up). One short sentence each. If a matching memory exists it is refreshed instead of duplicated.",
+   "inputSchema": {
+    "properties": {
+     "text": {
+      "maxLength": 400,
+      "minLength": 3,
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "fact",
+       "preference",
+       "thread"
+      ],
+      "type": "string"
+     },
+     "agent": {
+      "maxLength": 40,
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "update_memory",
+   "description": "Change a memory by id or exact text: rewrite it (for example the new state of a thread), or set status to resolved (the matter is finished) or archived (no longer true or relevant: this is how you forget).",
+   "inputSchema": {
+    "properties": {
+     "memory": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "Memory id or exact text"
+     },
+     "text": {
+      "maxLength": 400,
+      "minLength": 3,
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "active",
+       "resolved",
+       "archived"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "memory"
+    ],
+    "type": "object"
+   },
+   "write": true
+  },
+  {
+   "name": "recent_conversations",
+   "description": "Look back at the user's other AI chats. With a query, returns the matching messages (what was said and when); without, the most recent chats with their last exchange.",
+   "inputSchema": {
+    "properties": {
+     "query": {
+      "maxLength": 120,
+      "type": "string"
+     },
+     "limit": {
+      "maximum": 10,
+      "minimum": 1,
+      "type": "integer"
+     },
+     "exclude": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "description": "A chat id to leave out (the current one)"
+     }
+    },
+    "type": "object"
+   },
+   "write": false
+  }
+ ]
+}

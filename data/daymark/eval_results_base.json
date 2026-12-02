@@ -1,0 +1,1031 @@
+{
+ "variant": "base",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "summary": {
+  "cases": 43,
+  "tool_cases": 38,
+  "no_tool_cases": 5,
+  "call": 97.4,
+  "tool": 84.2,
+  "valid": 78.9,
+  "args": 71.1,
+  "all": 63.2,
+  "no_tool": 100.0,
+  "followup": 100.0,
+  "followup_cases": 5,
+  "overall": 67.4,
+  "avg_seconds": 40.3,
+  "by_agent": {
+   "calendar": {
+    "cases": 5,
+    "all": 60.0
+   },
+   "meals": {
+    "cases": 4,
+    "all": 50.0
+   },
+   "notes": {
+    "cases": 8,
+    "all": 75.0
+   },
+   "tasks": {
+    "cases": 11,
+    "all": 63.6
+   },
+   "wellness": {
+    "cases": 8,
+    "all": 62.5
+   },
+   "wins": {
+    "cases": 7,
+    "all": 85.7
+   }
+  }
+ },
+ "results": [
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"I finished my statistics assignment\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "I finished my statistics assignment"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "wins-1",
+   "agent": "wins",
+   "user": "Log a win: I finished my statistics assignment",
+   "seconds": 46.5
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"Interviewed for visa\", \"goal\": null}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "Interviewed for visa",
+      "goal": null
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [
+    "arguments.goal: matches none of the allowed types"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "wins-2",
+   "agent": "wins",
+   "user": "I just got my visa interview scheduled, add that to my wins",
+   "seconds": 27.7
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__list_wins\", \"arguments\": {}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__list_wins",
+     "arguments": {}
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "wins-3",
+   "agent": "wins",
+   "user": "Show me everything I've achieved so far",
+   "seconds": 37.6
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"ran my first 5k\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "ran my first 5k"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-4",
+   "agent": "wins",
+   "user": "Record a win - ran my first 5k",
+   "seconds": 20.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__list_wins\", \"arguments\": {}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__list_wins",
+     "arguments": {}
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-5",
+   "agent": "wins",
+   "user": "What wins do I have?",
+   "seconds": 18.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"submitted the scholarship application\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "submitted the scholarship application"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-6",
+   "agent": "wins",
+   "user": "Add to wins: submitted the scholarship application",
+   "seconds": 20.2
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-27\", \"energy\": \"High\", \"sleep_hours\": 8, \"water_glasses\": 6, \"movement_minutes\": null, \"note\": null}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-27",
+      "energy": "High",
+      "sleep_hours": 8,
+      "water_glasses": 6,
+      "movement_minutes": null,
+      "note": null
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [
+    "arguments.movement_minutes: must be a whole number",
+    "arguments.note: must be a string"
+   ],
+   "valid": false,
+   "args": true,
+   "all": false,
+   "id": "well-1",
+   "agent": "wellness",
+   "user": "Log my check-in: energy high, slept 8 hours, 6 glasses of water",
+   "seconds": 35.3
+  },
+  {
+   "text": "It sounds like you had a good start to your day but could use some extra rest tonight. Consider aiming for 8 hours of sleep this week to help improve your overall energy levels. How does that sound?",
+   "calls": [],
+   "call": false,
+   "tool": false,
+   "errors": [
+    "no call"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "well-2",
+   "agent": "wellness",
+   "user": "I only slept 5 hours last night and feel low",
+   "seconds": 27.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__list_checkins\", \"arguments\": {\"from\": \"2026-11-20\", \"to\": \"2026-11-27\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__list_checkins",
+     "arguments": {
+      "from": "2026-11-20",
+      "to": "2026-11-27"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "well-3",
+   "agent": "wellness",
+   "user": "How have I been doing on sleep this week?",
+   "seconds": 68.3
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__list_checkins\", \"arguments\": {\"from\": \"2026-11-20\", \"to\": \"2026-11-25\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__list_checkins",
+     "arguments": {
+      "from": "2026-11-20",
+      "to": "2026-11-25"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-4",
+   "agent": "wellness",
+   "user": "Show my check-ins from November 20 to November 25",
+   "seconds": 29.3
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-27\", \"energy\": \"Steady\", \"sleep_hours\": 8, \"water_glasses\": 5, \"movement_minutes\": 40, \"note\": \"Walked for 40 minutes.\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-27",
+      "energy": "Steady",
+      "sleep_hours": 8,
+      "water_glasses": 5,
+      "movement_minutes": 40,
+      "note": "Walked for 40 minutes."
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-5",
+   "agent": "wellness",
+   "user": "I walked for 40 minutes today",
+   "seconds": 43.1
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__wellness_summary\", \"arguments\": {\"days\": 14}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__wellness_summary",
+     "arguments": {
+      "days": 14
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-6",
+   "agent": "wellness",
+   "user": "Give me the averages for the last 14 days",
+   "seconds": 24.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-26\", \"energy\": \"Steady\", \"sleep_hours\": 7.5, \"water_glasses\": null, \"movement_minutes\": null, \"note\": null}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-26",
+      "energy": "Steady",
+      "sleep_hours": 7.5,
+      "water_glasses": null,
+      "movement_minutes": null,
+      "note": null
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [
+    "arguments.water_glasses: must be a whole number",
+    "arguments.movement_minutes: must be a whole number",
+    "arguments.note: must be a string"
+   ],
+   "valid": false,
+   "args": true,
+   "all": false,
+   "id": "well-7",
+   "agent": "wellness",
+   "user": "Log yesterday: energy steady, slept 7.5 hours",
+   "seconds": 39.2
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__create_note\", \"arguments\": {\"title\": \"Thesis ideas\", \"body\": \"compare LoRA and full fine-tuning\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__create_note",
+     "arguments": {
+      "title": "Thesis ideas",
+      "body": "compare LoRA and full fine-tuning"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "notes-1",
+   "agent": "notes",
+   "user": "Write a note called Thesis ideas with the body: compare LoRA and full fine-tuning",
+   "seconds": 56.6
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__list_notes\", \"arguments\": {\"category\": \"Planning\", \"search\": \"visa\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__list_notes",
+     "arguments": {
+      "category": "Planning",
+      "search": "visa"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "notes-2",
+   "agent": "notes",
+   "user": "Find my notes about the visa",
+   "seconds": 23.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__list_notes\", \"arguments\": {\"category\": \"Journal\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__list_notes",
+     "arguments": {
+      "category": "Journal"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "notes-3",
+   "agent": "notes",
+   "user": "Show my journal entries",
+   "seconds": 21.4
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__create_note\", \"arguments\": {\"title\": \"Standup prep\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__create_note",
+     "arguments": {
+      "title": "Standup prep"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "notes-4",
+   "agent": "notes",
+   "user": "Make a Work note titled Standup prep",
+   "seconds": 22.5
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__get_note\", \"arguments\": {\"note\": \"Meeting minutes\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__get_note",
+     "arguments": {
+      "note": "Meeting minutes"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "notes-5",
+   "agent": "notes",
+   "user": "Open the note called Meeting minutes",
+   "seconds": 22.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__create_note\", \"arguments\": {\"title\": \"Standup Prep - Ask About Deadlines\", \"body\": \"Ask team members about their upcoming deadlines during our standup meeting today.\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__create_note",
+     "arguments": {
+      "title": "Standup Prep - Ask About Deadlines",
+      "body": "Ask team members about their upcoming deadlines during our standup meeting today."
+     }
+    }
+   ],
+   "call": true,
+   "tool": false,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "notes-6",
+   "agent": "notes",
+   "user": "Add 'ask about deadlines' to the end of my Standup prep note",
+   "seconds": 34.6
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"notes__list_notes\", \"arguments\": {\"category\": \"Learning\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "notes__list_notes",
+     "arguments": {
+      "category": "Learning"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "notes-7",
+   "agent": "notes",
+   "user": "List my learning notes",
+   "seconds": 27.3
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__create_task\", \"arguments\": {\"title\": \"Renew Passport\", \"description\": \"Renews my passport by December 12th.\", \"type\": \"Task\", \"story\": \"\", \"as_a\": \"User\", \"i_want\": \"My passport renewed on time\", \"so_that\": \"I can travel without delay\", \"acceptance_criteria\": [\"Passport renewed\"], \"project\": \"\", \"due\": \"2026-12-12\", \"start_date\": \"\", \"priority\": \"High\", \"status\": \"To do\", \"tags\": [], \"subtasks\": []}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__create_task",
+     "arguments": {
+      "title": "Renew Passport",
+      "description": "Renews my passport by December 12th.",
+      "type": "Task",
+      "story": "",
+      "as_a": "User",
+      "i_want": "My passport renewed on time",
+      "so_that": "I can travel without delay",
+      "acceptance_criteria": [
+       "Passport renewed"
+      ],
+      "project": "",
+      "due": "2026-12-12",
+      "start_date": "",
+      "priority": "High",
+      "status": "To do",
+      "tags": [],
+      "subtasks": []
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [
+    "arguments.start_date: '' does not match ^\\d{4}-\\d{2}-\\d{2}$"
+   ],
+   "valid": false,
+   "args": true,
+   "all": false,
+   "id": "task-1",
+   "agent": "tasks",
+   "user": "Add a task to renew my passport by December 12",
+   "seconds": 83.2
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__create_task\", \"arguments\": {\"title\": \"Pay Tuition\", \"description\": \"Make payment towards tuition fees\", \"type\": \"Task\", \"story\": \"\", \"as_a\": \"Student\", \"i_want\": \"Ensure tuition fee is paid\", \"so_that\": \"Avoid late fees and maintain good academic standing\", \"acceptance_criteria\": [\"Payment made successfully\"], \"project\": \"\", \"due\": \"2026-12-03\", \"start_date\": \"\", \"priority\": \"Urgent\", \"status\": \"To do\", \"tags\": [], \"subtasks\": []}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__create_task",
+     "arguments": {
+      "title": "Pay Tuition",
+      "description": "Make payment towards tuition fees",
+      "type": "Task",
+      "story": "",
+      "as_a": "Student",
+      "i_want": "Ensure tuition fee is paid",
+      "so_that": "Avoid late fees and maintain good academic standing",
+      "acceptance_criteria": [
+       "Payment made successfully"
+      ],
+      "project": "",
+      "due": "2026-12-03",
+      "start_date": "",
+      "priority": "Urgent",
+      "status": "To do",
+      "tags": [],
+      "subtasks": []
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [
+    "arguments.start_date: '' does not match ^\\d{4}-\\d{2}-\\d{2}$"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "task-2",
+   "agent": "tasks",
+   "user": "Create a high priority task: pay tuition, due next Friday",
+   "seconds": 85.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__list_tasks\", \"arguments\": {\"status\": \"To do\", \"type\": \"Task\", \"due_before\": \"2026-11-30\", \"due_after\": \"2026-12-04\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__list_tasks",
+     "arguments": {
+      "status": "To do",
+      "type": "Task",
+      "due_before": "2026-11-30",
+      "due_after": "2026-12-04"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "task-3",
+   "agent": "tasks",
+   "user": "What's due this week?",
+   "seconds": 94.6
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__set_task_status\", \"arguments\": {\"task\": \"passport\", \"status\": \"Done\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__set_task_status",
+     "arguments": {
+      "task": "passport",
+      "status": "Done"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "task-4",
+   "agent": "tasks",
+   "user": "Mark the passport task as done",
+   "seconds": 35.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__create_task\", \"arguments\": {\"title\": \"Tuition\", \"description\": \"Prepare materials for tuition session.\", \"project\": \"\", \"goal\": \"\", \"type\": \"Task\", \"story\": \"\", \"as_a\": \"Student\", \"i_want\": \"Have materials ready for the tuition session.\", \"so_that\": \"I can focus on learning without distractions.\", \"acceptance_criteria\": [\"Materials are organized and easily accessible.\"], \"due\": \"2026-11-30\", \"start_date\": \"2026-11-27\", \"priority\": \"Medium\", \"status\": \"To do\", \"tags\": []}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__create_task",
+     "arguments": {
+      "title": "Tuition",
+      "description": "Prepare materials for tuition session.",
+      "project": "",
+      "goal": "",
+      "type": "Task",
+      "story": "",
+      "as_a": "Student",
+      "i_want": "Have materials ready for the tuition session.",
+      "so_that": "I can focus on learning without distractions.",
+      "acceptance_criteria": [
+       "Materials are organized and easily accessible."
+      ],
+      "due": "2026-11-30",
+      "start_date": "2026-11-27",
+      "priority": "Medium",
+      "status": "To do",
+      "tags": []
+     }
+    }
+   ],
+   "call": true,
+   "tool": false,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "task-5",
+   "agent": "tasks",
+   "user": "Start working on the tuition task",
+   "seconds": 85.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__list_tasks\", \"arguments\": {\"status\": \"In progress\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__list_tasks",
+     "arguments": {
+      "status": "In progress"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "task-6",
+   "agent": "tasks",
+   "user": "Show me everything that's in progress",
+   "seconds": 35.7
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__add_subtasks\", \"arguments\": {\"task\": \"thesis\", \"subtasks\": [{\"title\": \"outline\", \"due\": \"2026-11-30\", \"description\": \"Write an outline.\"}, {\"title\": \"draft\", \"due\": \"2026-12-05\", \"description\": \"Draft the main body of the thesis.\"}, {\"title\": \"edit\", \"due\": \"2026-12-10\", \"description\": \"Review and refine the final version.\"}]} }\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__add_subtasks",
+     "arguments": {
+      "task": "thesis",
+      "subtasks": [
+       {
+        "title": "outline",
+        "due": "2026-11-30",
+        "description": "Write an outline."
+       },
+       {
+        "title": "draft",
+        "due": "2026-12-05",
+        "description": "Draft the main body of the thesis."
+       },
+       {
+        "title": "edit",
+        "due": "2026-12-10",
+        "description": "Review and refine the final version."
+       }
+      ]
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "task-7",
+   "agent": "tasks",
+   "user": "Add subtasks to the thesis task: outline, draft, edit",
+   "seconds": 72.1
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__move_task\", \"arguments\": {\"task\": \"passport\", \"due\": \"2026-12-01\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__move_task",
+     "arguments": {
+      "task": "passport",
+      "due": "2026-12-01"
+     }
+    }
+   ],
+   "call": true,
+   "tool": false,
+   "errors": [
+    "unknown tool"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "task-8",
+   "agent": "tasks",
+   "user": "Move the passport task to December 20",
+   "seconds": 35.4
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__create_task\", \"arguments\": {\"title\": \"login page crashes on Safari\", \"description\": \"Fix login page crash on Safari\", \"type\": \"Bug\", \"story\": \"\", \"as_a\": \"User\", \"i_want\": \"No longer see login page crash on Safari\", \"so_that\": \"I can log into the site without issues\", \"acceptance_criteria\": [\"Login works correctly\"], \"project\": \"Website\", \"due\": \"2026-12-01\", \"start_date\": \"2026-11-30\", \"priority\": \"Urgent\", \"status\": \"To do\", \"tags\": []}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__create_task",
+     "arguments": {
+      "title": "login page crashes on Safari",
+      "description": "Fix login page crash on Safari",
+      "type": "Bug",
+      "story": "",
+      "as_a": "User",
+      "i_want": "No longer see login page crash on Safari",
+      "so_that": "I can log into the site without issues",
+      "acceptance_criteria": [
+       "Login works correctly"
+      ],
+      "project": "Website",
+      "due": "2026-12-01",
+      "start_date": "2026-11-30",
+      "priority": "Urgent",
+      "status": "To do",
+      "tags": []
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "task-9",
+   "agent": "tasks",
+   "user": "Create a bug: login page crashes on Safari",
+   "seconds": 71.5
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__get_task\", \"arguments\": {\"task\": \"tuition\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__get_task",
+     "arguments": {
+      "task": "tuition"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "task-10",
+   "agent": "tasks",
+   "user": "What are the details of the tuition task?",
+   "seconds": 31.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"calendar__get_agenda\", \"arguments\": {\"from\": \"2026-11-28\", \"to\": \"2026-11-29\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "calendar__get_agenda",
+     "arguments": {
+      "from": "2026-11-28",
+      "to": "2026-11-29"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "cal-1",
+   "agent": "calendar",
+   "user": "What's on my agenda tomorrow?",
+   "seconds": 36.6
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"calendar__get_agenda\", \"arguments\": {\"from\": \"2026-12-08\", \"to\": \"2026-12-15\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "calendar__get_agenda",
+     "arguments": {
+      "from": "2026-12-08",
+      "to": "2026-12-15"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "cal-2",
+   "agent": "calendar",
+   "user": "Show my agenda for the next two weeks",
+   "seconds": 38.0
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"calendar__get_day\", \"arguments\": {\"date\": \"2026-11-27\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "calendar__get_day",
+     "arguments": {
+      "date": "2026-11-27"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "cal-3",
+   "agent": "calendar",
+   "user": "What do I have today?",
+   "seconds": 31.0
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"tasks__set_task_status\", \"arguments\": {\"task\": \"tuition\", \"status\": \"Due\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "tasks__set_task_status",
+     "arguments": {
+      "task": "tuition",
+      "status": "Due"
+     }
+    }
+   ],
+   "call": true,
+   "tool": false,
+   "errors": [
+    "arguments.status: 'Due' is not one of ['To do', 'In progress', 'Waiting', 'Done']"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "cal-4",
+   "agent": "calendar",
+   "user": "Move the tuition task to next Monday",
+   "seconds": 31.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"meals__get_meal_plan\", \"arguments\": {\"from\": \"2026-11-27\", \"to\": \"2026-12-04\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "meals__get_meal_plan",
+     "arguments": {
+      "from": "2026-11-27",
+      "to": "2026-12-04"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "meal-1",
+   "agent": "meals",
+   "user": "What's on my meal plan this week?",
+   "seconds": 39.4
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"meals__set_meals\", \"arguments\": {\"meals\": [{\"date\": \"2026-12-01\", \"meal\": \"Dinner\", \"text\": \"jollof rice\"}]}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "meals__set_meals",
+     "arguments": {
+      "meals": [
+       {
+        "date": "2026-12-01",
+        "meal": "Dinner",
+        "text": "jollof rice"
+       }
+      ]
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "meal-2",
+   "agent": "meals",
+   "user": "Set dinner tomorrow to jollof rice",
+   "seconds": 41.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"meals__get_meal_plan\", \"arguments\": {\"from\": \"2026-11-28\", \"to\": \"2026-11-29\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "meals__get_meal_plan",
+     "arguments": {
+      "from": "2026-11-28",
+      "to": "2026-11-29"
+     }
+    }
+   ],
+   "call": true,
+   "tool": false,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "meal-3",
+   "agent": "meals",
+   "user": "Plan breakfast for Monday: oats and banana",
+   "seconds": 39.9
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"meals__set_meals\", \"arguments\": {\"meals\": [{\"date\": \"2026-12-01\", \"meal\": \"Lunch\", \"text\": \"\"}]}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "meals__set_meals",
+     "arguments": {
+      "meals": [
+       {
+        "date": "2026-12-01",
+        "meal": "Lunch",
+        "text": ""
+       }
+      ]
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "meal-4",
+   "agent": "meals",
+   "user": "Clear lunch on 2026-12-01",
+   "seconds": 43.0
+  },
+  {
+   "text": "Hello there! How can I help you today?",
+   "calls": [],
+   "no_tool": true,
+   "all": true,
+   "id": "none-1",
+   "agent": "wins",
+   "user": "Hi!",
+   "seconds": 14.4
+  },
+  {
+   "text": "A note is a brief record of thoughts, events, or information that can be updated over time. A journal entry, on the other hand, typically refers to a detailed reflection or record of daily activities, feelings, or experiences, often used as part of a personal development process. Notes might include reminders, to-do lists, or quick observations, while journals delve deeper into introspection and self-expression.",
+   "calls": [],
+   "no_tool": true,
+   "all": true,
+   "id": "none-2",
+   "agent": "notes",
+   "user": "What's the difference between a note and a journal entry?",
+   "seconds": 42.6
+  },
+  {
+   "text": "You're welcome! If you have any questions or need help with anything else, feel free to ask.",
+   "calls": [],
+   "no_tool": true,
+   "all": true,
+   "id": "none-3",
+   "agent": "tasks",
+   "user": "Thanks, that's all for now",
+   "seconds": 33.1
+  },
+  {
+   "text": "Sleep plays a crucial role in studying because during deep sleep stages, your brain consolidates memories and processes information learned throughout the day. This consolidation helps improve retention and understanding of material. Aim for 8 hours of quality sleep each night to support optimal learning and cognitive performance.",
+   "calls": [],
+   "no_tool": true,
+   "all": true,
+   "id": "none-4",
+   "agent": "wellness",
+   "user": "Why does sleep matter for studying?",
+   "seconds": 30.2
+  },
+  {
+   "text": "Hello! How can I help you today?",
+   "calls": [],
+   "no_tool": true,
+   "all": true,
+   "id": "none-5",
+   "agent": "calendar",
+   "user": "Good morning",
+   "seconds": 28.9
+  }
+ ]
+}

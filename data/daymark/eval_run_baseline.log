@@ -1,0 +1,46 @@
+loading Qwen/Qwen2.5-1.5B-Instruct + adapters ['distilled'] ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:18,  1.70it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:01, 209.93it/s]Loading weights:  50%|████▉     | 168/338 [00:00<00:00, 219.62it/s]Loading weights:  62%|██████▏   | 210/338 [00:01<00:00, 212.14it/s]Loading weights:  72%|███████▏  | 243/338 [00:01<00:00, 225.91it/s]Loading weights:  81%|████████  | 274/338 [00:01<00:00, 242.45it/s]Loading weights:  90%|█████████ | 305/338 [00:01<00:00, 240.79it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 212.78it/s]
+[base] ok  wins-1    46.5s  Log a win: I finished my statistics assignment
+[base] FAIL wins-2    27.7s  I just got my visa interview scheduled, add that to 
+[base] ok  wins-3    37.6s  Show me everything I've achieved so far
+[base] ok  wins-4    20.8s  Record a win - ran my first 5k
+[base] ok  wins-5    18.8s  What wins do I have?
+[base] ok  wins-6    20.2s  Add to wins: submitted the scholarship application
+[base] FAIL well-1    35.3s  Log my check-in: energy high, slept 8 hours, 6 glass
+[base] FAIL well-2    27.9s  I only slept 5 hours last night and feel low
+[base] ok  well-3    68.3s  How have I been doing on sleep this week?
+[base] ok  well-4    29.3s  Show my check-ins from November 20 to November 25
+[base] ok  well-5    43.1s  I walked for 40 minutes today
+[base] ok  well-6    24.9s  Give me the averages for the last 14 days
+[base] FAIL well-7    39.2s  Log yesterday: energy steady, slept 7.5 hours
+[base] ok  notes-1   56.6s  Write a note called Thesis ideas with the body: comp
+[base] ok  notes-2   23.9s  Find my notes about the visa
+[base] ok  notes-3   21.4s  Show my journal entries
+[base] FAIL notes-4   22.5s  Make a Work note titled Standup prep
+[base] ok  notes-5   22.9s  Open the note called Meeting minutes
+[base] FAIL notes-6   34.6s  Add 'ask about deadlines' to the end of my Standup p
+[base] ok  notes-7   27.3s  List my learning notes
+[base] FAIL task-1    83.2s  Add a task to renew my passport by December 12
+[base] FAIL task-2    85.8s  Create a high priority task: pay tuition, due next F
+[base] ok  task-3    94.6s  What's due this week?
+[base] ok  task-4    35.8s  Mark the passport task as done
+[base] FAIL task-5    85.9s  Start working on the tuition task
+[base] ok  task-6    35.7s  Show me everything that's in progress
+[base] ok  task-7    72.1s  Add subtasks to the thesis task: outline, draft, edi
+[base] FAIL task-8    35.4s  Move the passport task to December 20
+[base] ok  task-9    71.5s  Create a bug: login page crashes on Safari
+[base] ok  task-10   31.8s  What are the details of the tuition task?
+[base] ok  cal-1     36.6s  What's on my agenda tomorrow?
+[base] FAIL cal-2     38.0s  Show my agenda for the next two weeks
+[base] ok  cal-3     31.0s  What do I have today?
+[base] FAIL cal-4     31.9s  Move the tuition task to next Monday
+[base] ok  meal-1    39.4s  What's on my meal plan this week?
+[base] FAIL meal-2    41.8s  Set dinner tomorrow to jollof rice
+[base] FAIL meal-3    39.9s  Plan breakfast for Monday: oats and banana
+[base] ok  meal-4    43.0s  Clear lunch on 2026-12-01
+[base] ok  none-1    14.4s  Hi!
+[base] ok  none-2    42.6s  What's the difference between a note and a journal e
+[base] ok  none-3    33.1s  Thanks, that's all for now
+[base] ok  none-4    30.2s  Why does sleep matter for studying?
+[base] ok  none-5    28.9s  Good morning

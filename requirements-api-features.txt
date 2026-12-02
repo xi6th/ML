@@ -1,0 +1,6 @@
+# Lightweight document-upload dependencies.
+openpyxl
+python-multipart
+pypdf
+# Read-only ERPNext database access for the ERP agents (AGENT_PROFILE=erp, agent/erp/).
+pymysql

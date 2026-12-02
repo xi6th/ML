@@ -1,0 +1,42 @@
+# Fine-tune and evaluate the Daymark tool-calling adapter. Run from this folder:
+#
+#   docker compose -f docker-compose.train.yml run --rm build-data     # data/daymark/train.jsonl + val.jsonl
+#   docker compose -f docker-compose.train.yml run --rm eval           # base vs the distilled adapter (the baseline)
+#   docker compose -f docker-compose.train.yml run --rm train          # LoRA fine-tune, ~6 h on this CPU; resumes if interrupted
+#   docker compose -f docker-compose.train.yml run --rm eval-tools     # base vs the new adapter
+#
+# Then serve the result: DISTILL_ADAPTER=checkpoints/tools_lora_best docker compose up -d --build   (docker-compose.yml)
+#
+# One 1.5B float32 model needs ~6.3 GB of RAM to evaluate and ~9 GB to train: stop the API container and Ollama's
+# model first. Outputs land in ./checkpoints and ./data/daymark, which are mounted, so they survive the container.
+x-job: &job
+  build:
+    context: .
+    dockerfile: Dockerfile.train
+  image: daymark-tools-train
+  volumes:
+    - ./data:/app/data
+    - ./checkpoints:/app/checkpoints
+    # The base weights come from the host's Hugging Face cache: no download, nothing lost on a rebuild.
+    - ~/.cache/huggingface:/root/.cache/huggingface
+  environment:
+    # The base model is already in the cache above. Set HF_HUB_OFFLINE=0 to let a run download it.
+    - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
+  restart: "no"
+
+services:
+  build-data:
+    <<: *job
+    command: ["build_tool_data.py"]
+  eval:
+    <<: *job
+    mem_limit: 9g
+    command: ["eval_tools.py", "--variants", "base,distilled"]
+  eval-tools:
+    <<: *job
+    mem_limit: 9g
+    command: ["eval_tools.py", "--variants", "base,tools"]
+  train:
+    <<: *job
+    mem_limit: 12g   # ~9 GB in use; the limit makes Docker, not your desktop, the thing that fails on a runaway
+    command: ["finetune_tools.py", "--resume", "--max-minutes", "420"]

@@ -1,0 +1,477 @@
+[
+  {
+    "country": "Albania",
+    "capital": "Tirana",
+    "source": "Albania"
+  },
+  {
+    "country": "Algeria",
+    "capital": "Algiers",
+    "source": "Algeria"
+  },
+  {
+    "country": "Angola",
+    "capital": "Luanda",
+    "source": "Angola"
+  },
+  {
+    "country": "Armenia",
+    "capital": "Yerevan",
+    "source": "Armenia"
+  },
+  {
+    "country": "Azerbaijan",
+    "capital": "Baku",
+    "source": "Azerbaijan"
+  },
+  {
+    "country": "Bahrain",
+    "capital": "Manama",
+    "source": "Bahrain"
+  },
+  {
+    "country": "Belarus",
+    "capital": "Minsk",
+    "source": "Belarus"
+  },
+  {
+    "country": "Belgium",
+    "capital": "Brussels",
+    "source": "Belgium"
+  },
+  {
+    "country": "Belize",
+    "capital": "Belmopan",
+    "source": "Belize"
+  },
+  {
+    "country": "Benin",
+    "capital": "Porto-Novo",
+    "source": "Benin"
+  },
+  {
+    "country": "Bhutan",
+    "capital": "Thimphu",
+    "source": "Bhutan"
+  },
+  {
+    "country": "Bolivia",
+    "capital": "Sucre",
+    "source": "Bolivia"
+  },
+  {
+    "country": "Botswana",
+    "capital": "Gaborone",
+    "source": "Kumakwane"
+  },
+  {
+    "country": "Brazil",
+    "capital": "Bras\u00edlia",
+    "source": "Brazil"
+  },
+  {
+    "country": "Burundi",
+    "capital": "Gitega",
+    "source": "Burundi"
+  },
+  {
+    "country": "Cambodia",
+    "capital": "Phnom Penh",
+    "source": "Cambodia"
+  },
+  {
+    "country": "Cameroon",
+    "capital": "Yaound\u00e9",
+    "source": "Cameroon"
+  },
+  {
+    "country": "Canada",
+    "capital": "Ottawa",
+    "source": "Canada"
+  },
+  {
+    "country": "Chile",
+    "capital": "Santiago",
+    "source": "Chile"
+  },
+  {
+    "country": "China",
+    "capital": "Beijing",
+    "source": "China"
+  },
+  {
+    "country": "Croatia",
+    "capital": "Zagreb",
+    "source": "Croatia"
+  },
+  {
+    "country": "Cuba",
+    "capital": "Havana",
+    "source": "List of adjectivals and demonyms for Cuba"
+  },
+  {
+    "country": "Cyprus",
+    "capital": "Nicosia",
+    "source": "Cyprus"
+  },
+  {
+    "country": "Czech Republic",
+    "capital": "Prague",
+    "source": "Czech Republic"
+  },
+  {
+    "country": "Ecuador",
+    "capital": "Quito",
+    "source": "Ecuador"
+  },
+  {
+    "country": "Egypt",
+    "capital": "Cairo",
+    "source": "Egypt"
+  },
+  {
+    "country": "Ethiopia",
+    "capital": "Addis Ababa",
+    "source": "Kolango"
+  },
+  {
+    "country": "Finland",
+    "capital": "Helsinki",
+    "source": "Finland"
+  },
+  {
+    "country": "France",
+    "capital": "Paris",
+    "source": "France"
+  },
+  {
+    "country": "Germany",
+    "capital": "Berlin",
+    "source": "Germany"
+  },
+  {
+    "country": "Ghana",
+    "capital": "Accra",
+    "source": "Ghana"
+  },
+  {
+    "country": "Greece",
+    "capital": "Athens",
+    "source": "Greece"
+  },
+  {
+    "country": "Honduras",
+    "capital": "Tegucigalpa",
+    "source": "Honduras"
+  },
+  {
+    "country": "Iceland",
+    "capital": "Reykjav\u00edk",
+    "source": "Iceland"
+  },
+  {
+    "country": "India",
+    "capital": "New Delhi",
+    "source": "List of capitals of India"
+  },
+  {
+    "country": "Indonesia",
+    "capital": "Jakarta",
+    "source": "Capital of Indonesia"
+  },
+  {
+    "country": "Iran",
+    "capital": "Tehran",
+    "source": "Shalom (newspaper)"
+  },
+  {
+    "country": "Iraq",
+    "capital": "Baghdad",
+    "source": "Iraq"
+  },
+  {
+    "country": "Ireland",
+    "capital": "Dublin",
+    "source": "Embassy of Japan, Dublin"
+  },
+  {
+    "country": "Italy",
+    "capital": "Rome",
+    "source": "Italy"
+  },
+  {
+    "country": "Jamaica",
+    "capital": "Kingston",
+    "source": "List of ambassadors of the United States to Jamaica"
+  },
+  {
+    "country": "Japan",
+    "capital": "Tokyo",
+    "source": "Capital of Japan"
+  },
+  {
+    "country": "Jordan",
+    "capital": "Amman",
+    "source": "Palace of Justice, Amman"
+  },
+  {
+    "country": "Kazakhstan",
+    "capital": "Astana",
+    "source": "Kazakhstan"
+  },
+  {
+    "country": "Kenya",
+    "capital": "Nairobi",
+    "source": "Kenya"
+  },
+  {
+    "country": "Laos",
+    "capital": "Vientiane",
+    "source": "Laos"
+  },
+  {
+    "country": "Latvia",
+    "capital": "Riga",
+    "source": "Latvia"
+  },
+  {
+    "country": "Lebanon",
+    "capital": "Beirut",
+    "source": "Mchikha"
+  },
+  {
+    "country": "Lesotho",
+    "capital": "Maseru",
+    "source": "Lesotho"
+  },
+  {
+    "country": "Liberia",
+    "capital": "Monrovia",
+    "source": "Liberia"
+  },
+  {
+    "country": "Libya",
+    "capital": "Tripoli",
+    "source": "Libya"
+  },
+  {
+    "country": "Lithuania",
+    "capital": "Vilnius",
+    "source": "Lithuania"
+  },
+  {
+    "country": "Madagascar",
+    "capital": "Antananarivo",
+    "source": "Madagascar"
+  },
+  {
+    "country": "Maldives",
+    "capital": "Mal\u00e9",
+    "source": "Maldives"
+  },
+  {
+    "country": "Mali",
+    "capital": "Bamako",
+    "source": "Mali"
+  },
+  {
+    "country": "Malta",
+    "capital": "Valletta",
+    "source": "Malta"
+  },
+  {
+    "country": "Mexico",
+    "capital": "Mexico City",
+    "source": "Mexico"
+  },
+  {
+    "country": "Morocco",
+    "capital": "Rabat",
+    "source": "Morocco"
+  },
+  {
+    "country": "Mozambique",
+    "capital": "Maputo",
+    "source": "Mozambique"
+  },
+  {
+    "country": "Myanmar",
+    "capital": "Naypyidaw",
+    "source": "Myanmar"
+  },
+  {
+    "country": "Namibia",
+    "capital": "Windhoek",
+    "source": "Namibia"
+  },
+  {
+    "country": "Nepal",
+    "capital": "Kathmandu",
+    "source": "Birgunj"
+  },
+  {
+    "country": "New Zealand",
+    "capital": "Wellington",
+    "source": "New Zealand"
+  },
+  {
+    "country": "Nicaragua",
+    "capital": "Managua",
+    "source": "Nicaragua"
+  },
+  {
+    "country": "Niger",
+    "capital": "Niamey",
+    "source": "Niger"
+  },
+  {
+    "country": "Nigeria",
+    "capital": "Abuja",
+    "source": "Nigeria"
+  },
+  {
+    "country": "North Korea",
+    "capital": "Pyongyang",
+    "source": "North Korea"
+  },
+  {
+    "country": "Norway",
+    "capital": "Oslo",
+    "source": "Norway"
+  },
+  {
+    "country": "Oman",
+    "capital": "Muscat",
+    "source": "Oman"
+  },
+  {
+    "country": "Panama",
+    "capital": "Panama City",
+    "source": "Panama"
+  },
+  {
+    "country": "Paraguay",
+    "capital": "Asunci\u00f3n",
+    "source": "Paraguay"
+  },
+  {
+    "country": "Peru",
+    "capital": "Lima",
+    "source": "Peru"
+  },
+  {
+    "country": "Poland",
+    "capital": "Warsaw",
+    "source": "Poland"
+  },
+  {
+    "country": "Portugal",
+    "capital": "Lisbon",
+    "source": "Porf\u00edrio Pardal Monteiro"
+  },
+  {
+    "country": "Qatar",
+    "capital": "Doha",
+    "source": "Qatar"
+  },
+  {
+    "country": "Romania",
+    "capital": "Bucharest",
+    "source": "Romania"
+  },
+  {
+    "country": "Russia",
+    "capital": "Moscow",
+    "source": "Russia"
+  },
+  {
+    "country": "Rwanda",
+    "capital": "Kigali",
+    "source": "Rwanda"
+  },
+  {
+    "country": "Senegal",
+    "capital": "Dakar",
+    "source": "Senegal"
+  },
+  {
+    "country": "Serbia",
+    "capital": "Belgrade",
+    "source": "Chinese people in Serbia"
+  },
+  {
+    "country": "Sierra Leone",
+    "capital": "Freetown",
+    "source": "Bradford, Sierra Leone"
+  },
+  {
+    "country": "Slovakia",
+    "capital": "Bratislava",
+    "source": "Slovakia"
+  },
+  {
+    "country": "Slovenia",
+    "capital": "Ljubljana",
+    "source": "Ljubljanica"
+  },
+  {
+    "country": "Spain",
+    "capital": "Madrid",
+    "source": "Spain"
+  },
+  {
+    "country": "Sri Lanka",
+    "capital": "Colombo",
+    "source": "Sri Lanka"
+  },
+  {
+    "country": "Sudan",
+    "capital": "Khartoum",
+    "source": "Sudan"
+  },
+  {
+    "country": "Sweden",
+    "capital": "Stockholm",
+    "source": "Sweden"
+  },
+  {
+    "country": "Syria",
+    "capital": "Damascus",
+    "source": "Jobar sarin attack"
+  },
+  {
+    "country": "Thailand",
+    "capital": "Bangkok",
+    "source": "Thailand"
+  },
+  {
+    "country": "Ukraine",
+    "capital": "Kyiv",
+    "source": "P04 road (Ukraine)"
+  },
+  {
+    "country": "United Kingdom",
+    "capital": "London",
+    "source": "United Kingdom"
+  },
+  {
+    "country": "Venezuela",
+    "capital": "Caracas",
+    "source": "Venezuela"
+  },
+  {
+    "country": "Vietnam",
+    "capital": "Hanoi",
+    "source": "Vietnam"
+  },
+  {
+    "country": "Zambia",
+    "capital": "Lusaka",
+    "source": "Zambia"
+  },
+  {
+    "country": "Zimbabwe",
+    "capital": "Harare",
+    "source": "Zimbabwe"
+  }
+]

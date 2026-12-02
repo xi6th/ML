@@ -1,0 +1,26 @@
+torch
+jax
+flax
+optax
+numpy
+tqdm
+matplotlib
+transformers
+peft
+accelerate
+python-dotenv
+huggingface_hub
+wikiextractor
+tokenizers
+fastapi
+uvicorn
+
+# Voice cloning for Javis (local_llm.py --clone-voice). The one intentional
+# exception to this project's "no new dependencies" pattern -- no installed
+# library does real voice cloning. Non-commercial license (CPML), fine for
+# personal/internal use. Needs CPU wheels specifically (see local_llm.py's
+# load_tts): `pip install torchaudio torchcodec --index-url
+# https://download.pytorch.org/whl/cpu` -- plain `pip install torchaudio`
+# pulls a CUDA-linked build that breaks even unrelated imports on a CPU-only
+# machine.
+coqui-tts

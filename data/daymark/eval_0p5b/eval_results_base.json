@@ -1,0 +1,290 @@
+{
+ "variant": "base",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "results": [
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"I finished my statistics assignment\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "I finished my statistics assignment"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "wins-1",
+   "agent": "wins",
+   "user": "Log a win: I finished my statistics assignment",
+   "seconds": 20.6
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"My visa interview scheduled\", \"goal\": \"visa interview\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "My visa interview scheduled",
+      "goal": "visa interview"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-2",
+   "agent": "wins",
+   "user": "I just got my visa interview scheduled, add that to my wins",
+   "seconds": 12.0
+  },
+  {
+   "text": "Sure, let's start by logging all your wins and then listing them chronologically. What would you like to know?",
+   "calls": [],
+   "call": false,
+   "tool": false,
+   "errors": [
+    "no call"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "wins-3",
+   "agent": "wins",
+   "user": "Show me everything I've achieved so far",
+   "seconds": 10.7
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"ran my first 5k\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "ran my first 5k"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-4",
+   "agent": "wins",
+   "user": "Record a win - ran my first 5k",
+   "seconds": 10.7
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__list_wins\", \"arguments\": {}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__list_wins",
+     "arguments": {}
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-5",
+   "agent": "wins",
+   "user": "What wins do I have?",
+   "seconds": 9.5
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wins__log_win\", \"arguments\": {\"text\": \"submitted the scholarship application\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wins__log_win",
+     "arguments": {
+      "text": "submitted the scholarship application"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "wins-6",
+   "agent": "wins",
+   "user": "Add to wins: submitted the scholarship application",
+   "seconds": 11.1
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-27\", \"energy\": \"High\", \"sleep_hours\": 8, \"water_glasses\": 6, \"note\": \"Good sleep\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-27",
+      "energy": "High",
+      "sleep_hours": 8,
+      "water_glasses": 6,
+      "note": "Good sleep"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "followup": true,
+   "id": "well-1",
+   "agent": "wellness",
+   "user": "Log my check-in: energy high, slept 8 hours, 6 glasses of water",
+   "seconds": 33.4
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-27\", \"energy\": \"Low\", \"sleep_hours\": 5, \"water_glasses\": 0, \"movement_minutes\": 0, \"note\": \"Slept 5 hours\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-27",
+      "energy": "Low",
+      "sleep_hours": 5,
+      "water_glasses": 0,
+      "movement_minutes": 0,
+      "note": "Slept 5 hours"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-2",
+   "agent": "wellness",
+   "user": "I only slept 5 hours last night and feel low",
+   "seconds": 20.0
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-27\", \"energy\": \"Okay\", \"sleep_hours\": 8, \"water_glasses\": 4, \"movement_minutes\": 30, \"note\": \"I feel rested after my workout.\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-27",
+      "energy": "Okay",
+      "sleep_hours": 8,
+      "water_glasses": 4,
+      "movement_minutes": 30,
+      "note": "I feel rested after my workout."
+     }
+    }
+   ],
+   "call": true,
+   "tool": false,
+   "errors": [],
+   "valid": true,
+   "args": false,
+   "all": false,
+   "id": "well-3",
+   "agent": "wellness",
+   "user": "How have I been doing on sleep this week?",
+   "seconds": 20.2
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__list_checkins\", \"arguments\": {\"from\": \"2026-11-20\", \"to\": \"2026-11-25\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__list_checkins",
+     "arguments": {
+      "from": "2026-11-20",
+      "to": "2026-11-25"
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-4",
+   "agent": "wellness",
+   "user": "Show my check-ins from November 20 to November 25",
+   "seconds": 15.6
+  },
+  {
+   "text": "Great! It sounds like you're doing well. Make sure to take breaks if needed to avoid burnout. If you need any further assistance, feel free to ask!",
+   "calls": [],
+   "call": false,
+   "tool": false,
+   "errors": [
+    "no call"
+   ],
+   "valid": false,
+   "args": false,
+   "all": false,
+   "id": "well-5",
+   "agent": "wellness",
+   "user": "I walked for 40 minutes today",
+   "seconds": 11.8
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__wellness_summary\", \"arguments\": {\"days\": 14}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__wellness_summary",
+     "arguments": {
+      "days": 14
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-6",
+   "agent": "wellness",
+   "user": "Give me the averages for the last 14 days",
+   "seconds": 7.0
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"wellness__log_checkin\", \"arguments\": {\"date\": \"2026-11-26\", \"energy\": \"Steady\", \"sleep_hours\": 7.5, \"water_glasses\": 0, \"movement_minutes\": 0, \"note\": \"\"}}\n</tool_call>",
+   "calls": [
+    {
+     "name": "wellness__log_checkin",
+     "arguments": {
+      "date": "2026-11-26",
+      "energy": "Steady",
+      "sleep_hours": 7.5,
+      "water_glasses": 0,
+      "movement_minutes": 0,
+      "note": ""
+     }
+    }
+   ],
+   "call": true,
+   "tool": true,
+   "errors": [],
+   "valid": true,
+   "args": true,
+   "all": true,
+   "id": "well-7",
+   "agent": "wellness",
+   "user": "Log yesterday: energy steady, slept 7.5 hours",
+   "seconds": 12.6
+  }
+ ]
+}

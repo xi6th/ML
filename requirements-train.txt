@@ -1,0 +1,4 @@
+# Fine-tuning and evaluation (finetune_tools.py, eval_tools.py, build_tool_data.py). torch is installed
+# separately, from the CPU wheel index, in Dockerfile.train.
+transformers
+peft

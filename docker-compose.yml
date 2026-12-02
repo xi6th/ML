@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Reuses the already-downloaded Qwen2.5-1.5B-Instruct base model
+      # (~3GB) from the host's Hugging Face cache instead of re-downloading
+      # it inside the container on first run.
+      - ~/.cache/huggingface:/root/.cache/huggingface
+      # Optional: enables Wikipedia-grounded answers (the `grounded`/
+      # `source` fields on /ask). Safe to remove this line entirely --
+      # api.py falls back to ungrounded generation if the file isn't there.
+      - ./data/wikipedia/wiki_index.db:/app/data/wikipedia/wiki_index.db:ro
+      # Adapters trained after the image was built (tools_lora_best...) are picked up from here.
+      - ./checkpoints:/app/checkpoints:ro
+    environment:
+      # Which LoRA adapter to serve. The tool-calling one is trained by docker-compose.train.yml:
+      #   DISTILL_ADAPTER=checkpoints/tools_lora_best docker compose up -d --build
+      - DISTILL_ADAPTER=${DISTILL_ADAPTER:-checkpoints/distill_lora_best}
+      # POST /agent. AGENT_PROFILE=erp serves one read-only agent per ERPNext module instead of the
+      # ML-project agents. They read an ERPNext database through a SELECT-only user (FIN_DB_*; put the
+      # password in your shell or a .env file, never in this file) and call a chat model at AGENT_BASE_URL
+      # (an OpenAI-compatible server on the host, e.g. Ollama; 127.0.0.1 would be this container).
+      #   AGENT_PROFILE=erp FIN_DB_NAME=... FIN_DB_PASSWORD=... docker compose up -d --build
+      - AGENT_PROFILE=${AGENT_PROFILE:-ml}
+      - AGENT_BASE_URL=${AGENT_BASE_URL:-http://host.docker.internal:11434/v1}
+      - FIN_DB_HOST=${FIN_DB_HOST:-host.docker.internal}
+      - FIN_DB_PORT=${FIN_DB_PORT:-3306}
+      - FIN_DB_NAME=${FIN_DB_NAME:-}
+      - FIN_DB_USER=${FIN_DB_USER:-fin_ro}
+      - FIN_DB_PASSWORD=${FIN_DB_PASSWORD:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Float32 weights need ~6.3 GB: the limit makes Docker, not your desktop, fail on a runaway.
+    mem_limit: 7g
+    restart: unless-stopped

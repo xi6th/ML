@@ -1,0 +1,26 @@
+device: cpu
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (176444 > 1024). Running this sequence through the model will result in indexing errors
+corpus: 1,000,000 chars -> 176,444 tokens (base vocab 50,257)
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 12294.79it/s]
+/data/Shared/Free1-restore-staging/Project/Python/Machine Learning/.venv/lib/python3.13/site-packages/peft/tuners/lora/layer.py:2631: UserWarning: fan_in_fan_out is set to False but the target module is `Conv1D`. Setting fan_in_fan_out to True.
+  warnings.warn(
+trainable params: 147,456 || all params: 82,060,032 || trainable%: 0.1797
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+step     0 | loss 4.1720 | 1.5s
+step    20 | loss 4.1663 | 30.1s
+step    40 | loss 3.8839 | 57.9s
+step    60 | loss 3.5234 | 86.9s
+step    80 | loss 3.1540 | 114.2s
+step   100 | loss 2.7409 | 141.8s
+step   120 | loss 2.3392 | 171.2s
+step   140 | loss 1.9812 | 198.9s
+step   160 | loss 1.7522 | 226.6s
+step   180 | loss 1.5863 | 254.3s
+step   200 | loss 1.4661 | 282.0s
+step   220 | loss 1.3488 | 310.8s
+step   240 | loss 1.3186 | 339.0s
+step   260 | loss 1.2447 | 366.2s
+step   280 | loss 1.2013 | 394.7s
+step   299 | loss 1.0851 | 421.6s
+done. LoRA adapter saved to checkpoints/hf_lora
