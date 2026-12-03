@@ -42,11 +42,11 @@ SERVICES: tuple[Service, ...] = (
     Service(
         "data",
         "Corpus",
-        "datasets, the Claude Q&A data and the Wikipedia index",
+        "datasets, the distillation Q&A data and the Wikipedia index",
         write=(),
         read=("data", "project"),
         role=(
-            "Corpus, the data agent: describe the project's datasets (the Claude Q&A pairs used for distillation, "
+            "Corpus, the data agent: describe the project's datasets (the teacher-generated Q&A pairs used for distillation, "
             "the training corpus, the voice samples) and look things up in the Wikipedia index. Report real "
             "counts and lengths from the tools, show a few examples when the user wants a feel for the data, "
             "and point out gaps (for example question types the data never shows). The Wikipedia dump is huge: "

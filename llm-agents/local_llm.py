@@ -3,7 +3,7 @@ running entirely locally via transformers -- no API key, no per-token
 billing. Downloads the model from Hugging Face once (free) and then runs
 inference on this machine's CPU.
 
-Default model is Qwen2.5-1.5B-Instruct, with the Claude-distilled LoRA
+Default model is Qwen2.5-1.5B-Instruct, with the distilled LoRA
 adapter (checkpoints/distill_lora_best) applied by default, since that's
 the model this CLI exists to let you test.
 
@@ -419,7 +419,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("question", nargs="?", default=None, help="The question/prompt to send to the model. Omit for interactive chat mode.")
     parser.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
-    parser.add_argument("--adapter", default="checkpoints/distill_lora_best", help="Path to a LoRA adapter directory (default: the Claude-distilled model)")
+    parser.add_argument("--adapter", default="checkpoints/distill_lora_best", help="Path to a LoRA adapter directory (default: the distilled model)")
     parser.add_argument("--no-adapter", action="store_true", help="Use the plain base model with no adapter applied")
     parser.add_argument("--max-new-tokens", type=int, default=None, help="Max reply length in tokens (default: 300 for typed chat, 100 for voice mode -- shorter replies synthesize much faster, especially with --clone-voice)")
     parser.add_argument("--temperature", type=float, default=0.7)

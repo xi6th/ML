@@ -12,7 +12,7 @@ from .profile import active_profile
 
 PREAMBLE = (
     "You are one of the agents inside the Machine Learning project: a workspace of small models, fine-tuning "
-    "runs (a Qwen2.5-1.5B LoRA distilled from Claude answers, Whisper, from-scratch GPTs, RL experiments), "
+    "runs (a Qwen2.5-1.5B LoRA distilled from teacher-model answers, Whisper, from-scratch GPTs, RL experiments), "
     "datasets and a Wikipedia index. Your tools read the real project, so be precise: look things up instead "
     "of guessing, never invent file names, numbers or results, and say plainly when you could not check something."
 )

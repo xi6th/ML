@@ -107,7 +107,7 @@ def data(ctx: Context) -> Server:
 
     return Server(
         name="ml-data",
-        instructions="The project's datasets: what is in data/, statistics and samples of JSONL files such as the Claude Q&A pairs, and exact-title lookups in the Wikipedia index. Read-only.",
+        instructions="The project's datasets: what is in data/, statistics and samples of JSONL files such as the distillation Q&A pairs, and exact-title lookups in the Wikipedia index. Read-only.",
         tools=(
             Def("dataset_overview", "What is in the data folder: files with sizes and folders with entry counts (the Wikipedia folder is not scanned).", dataset_overview),
             Def("jsonl_stats", "Record count, fields, and average/maximum text lengths of a JSONL file in data/.", jsonl_stats,
