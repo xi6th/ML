@@ -23,7 +23,7 @@ def data(ctx: Context) -> Server:
     def _jsonl(rel: str) -> Path:
         path = ctx.safe_path(rel)
         if data_dir not in path.parents or path.suffix != ".jsonl" or not path.is_file():
-            raise ToolError("Give a .jsonl file inside the data folder, for example data/claude_qa.jsonl.")
+            raise ToolError("Give a .jsonl file inside the data folder, for example data/distill_qa.jsonl.")
         return path
 
     def dataset_overview(a: Args):
@@ -111,7 +111,7 @@ def data(ctx: Context) -> Server:
         tools=(
             Def("dataset_overview", "What is in the data folder: files with sizes and folders with entry counts (the Wikipedia folder is not scanned).", dataset_overview),
             Def("jsonl_stats", "Record count, fields, and average/maximum text lengths of a JSONL file in data/.", jsonl_stats,
-                input=(P("path", string().at_least(1).describe("e.g. data/claude_qa.jsonl")),)),
+                input=(P("path", string().at_least(1).describe("e.g. data/distill_qa.jsonl")),)),
             Def("jsonl_sample", "A few example records from a JSONL file in data/, evenly spaced through the file. Long fields are shortened.", jsonl_sample,
                 input=(P("path", string().at_least(1)), P("count", integer().at_least(1).at_most(10).opt()))),
             Def("wiki_lookup", "Look up a Wikipedia article by its exact title in the local index. Returns the title and a snippet.", wiki_lookup, timeout=45,

@@ -23,7 +23,7 @@ def built(tmp_path_factory):
 def test_the_bundle_holds_exactly_the_listed_files_and_nothing_secret(built):
     names = zipfile.ZipFile(built[0]).namelist()
     assert sorted(names) == sorted(mb.FILES)
-    banned = (".env", ".venv", "checkpoints", "wikipedia", "claude_qa", "__pycache__", ".safetensors", ".pt", ".db", ".git")
+    banned = (".env", ".venv", "checkpoints", "wikipedia", "distill_qa", "__pycache__", ".safetensors", ".pt", ".db", ".git")
     assert not [n for n in names if any(b in n for b in banned)]
     assert built[0].stat().st_size < 20_000_000
 

@@ -1,5 +1,5 @@
 """Fine-tunes a small local model (default Qwen2.5-1.5B-Instruct) via LoRA on
-data/claude_qa.jsonl -- question/answer pairs written directly by Claude, with
+data/distill_qa.jsonl -- question/answer pairs written directly by Claude, with
 no API call involved. This is knowledge distillation: a strong "teacher"
 (Claude, generating text as part of the conversation) provides training
 targets for the local "student" model, with zero paid inference cost.
@@ -99,7 +99,7 @@ def collate(batch, pad_id):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-1.5B-Instruct")
-    parser.add_argument("--data", default="data/claude_qa.jsonl")
+    parser.add_argument("--data", default="data/distill_qa.jsonl")
     parser.add_argument("--out", default="checkpoints/distill_lora")
     parser.add_argument("--best-out", default="checkpoints/distill_lora_best")
     parser.add_argument("--max-length", type=int, default=320)

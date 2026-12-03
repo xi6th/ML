@@ -1,5 +1,5 @@
 """FastAPI service that answers questions using checkpoints/distill_lora_best
-(Qwen2.5-1.5B-Instruct + LoRA, distilled on data/claude_qa.jsonl).
+(Qwen2.5-1.5B-Instruct + LoRA, distilled on data/distill_qa.jsonl).
 
 The model is loaded once at startup, not per-request -- on this CPU-only
 machine, loading it takes a few seconds while each answer takes ~10-20s, so

@@ -33,7 +33,7 @@ import tool_calling as tc
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "daymark"
-QA_PATH = ROOT.parent / "lora-finetuning" / "data" / "claude_qa.jsonl"
+QA_PATH = ROOT.parent / "lora-finetuning" / "data" / "distill_qa.jsonl"
 
 DEFAULT_COUNTS = {"wins": 40, "wellness": 40, "notes": 45, "tasks": 70, "calendar": 30, "meals": 35}
 MONTHS = [calendar.month_name[i] for i in range(1, 13)]
